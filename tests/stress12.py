@@ -1,6 +1,6 @@
 import asyncio, json, base64, datetime, os
 from playwright.async_api import async_playwright
-URL='http://localhost:8765/index.html?test=1'
+URL='http://localhost:8766/index.html?test=1'
 IOS='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
 def plus(d): return (datetime.date.today()+datetime.timedelta(days=d)).isoformat()
 def b64(o): return base64.urlsafe_b64encode(json.dumps(o).encode()).decode().rstrip('=')
@@ -16,7 +16,7 @@ async def main():
         async def newctx(ua=None,w=390,h=844):
             ctx=await b.new_context(viewport={'width':w,'height':h},user_agent=ua,device_scale_factor=2)
             await ctx.add_init_script("try{localStorage.setItem('fph.tour','1');localStorage.setItem('fph.seen','9999')}catch(e){}")
-            await ctx.grant_permissions(['clipboard-read','clipboard-write'],origin='http://localhost:8765')
+            await ctx.grant_permissions(['clipboard-read','clipboard-write'],origin='http://localhost:8766')
             pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append('PAGEERR '+str(e))); pg.on('dialog',lambda d:(errs.append('DIALOG '+d.message),asyncio.ensure_future(d.dismiss())))
             return ctx,pg
         # 1) malformed + malicious feed
@@ -84,13 +84,13 @@ async def main():
         await pg.goto(URL); await pg.wait_for_timeout(150)
         await E(pg,"(S.sel='fam',render())")
         await pg.evaluate("navigator.share=undefined")
-        await pg.click('[data-handoff=ana1]'); await pg.click('[data-act=sendsetup]'); await pg.wait_for_timeout(150)
+        await pg.click('[data-handoff=ben1]'); await pg.click('[data-act=sendsetup]'); await pg.wait_for_timeout(150)
         clip=await pg.evaluate('navigator.clipboard.readText()'); link=clip[clip.index('http'):]
         check('setup link made', '#setup=' in link)
         await ctx.close()
         ctx,pg=await newctx(IOS); await pg.goto(link); await pg.wait_for_timeout(300)
         st=await pg.inner_text('#sheetIn')
-        check('setup link: hub ready on new phone', 'Your hub is ready' in st and await E(pg,"Object.values(S.people).some(p=>p.name==='Ana'&&!p.shared&&p.cards.some(c=>c.id==='cfu'))"))
+        check('setup link: hub ready on new phone', 'Your hub is ready' in st and await E(pg,"Object.values(S.people).some(p=>p.name==='Ben'&&!p.shared&&p.cards.some(c=>c.id==='csp'))"))
         check('setup link: iPhone next step shown','Add to Home Screen' in st)
         await ctx.close()
         # 6) fresh phone join + iOS welcome + restore from file
