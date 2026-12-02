@@ -2,119 +2,173 @@
  "updated": "2026-12-02",
  "deals": [
   {
-   "f": "UR",
-   "t": "IHG",
    "b": 80,
-   "e": "2026-12-03"
+   "catch": "Ends tomorrow, and IHG points are cheap (worth only about 0.55 cents each), so 80% rarely beats simply buying points; transfers can't be undone.",
+   "e": "2026-12-03",
+   "f": "UR",
+   "post": "Not published; check that 80% shows on the transfer screen before you confirm.",
+   "t": "IHG",
+   "url": "https://www.doctorofcredit.com/chase-ultimate-rewards-80-transfer-bonus-to-ihg-11-8-5/",
+   "who": "Chase Ultimate Rewards cardholders; the sources list no card limits."
   },
   {
-   "f": "UR",
-   "t": "WYN",
    "b": 30,
-   "e": "2026-12-03"
+   "catch": "Ends tomorrow; Wyndham points are worth only about 0.55 cents, so only move points for a Wyndham stay you've already priced.",
+   "e": "2026-12-03",
+   "f": "UR",
+   "post": "Not published; check that 30% shows on the transfer screen before you confirm.",
+   "t": "WYN",
+   "url": "https://thepointsparty.com/articles/chase-transfer-bonuses-avios-ihg-wyndham-november-2026",
+   "who": "Chase Ultimate Rewards cardholders; the sources list no card limits."
   },
   {
-   "f": "MR",
-   "t": "MAR",
    "b": 35,
-   "e": "2026-12-10"
-  },
-  {
-   "f": "C1",
-   "t": "Qatar Avios",
-   "b": 15,
-   "e": "2026-12-14"
-  },
-  {
+   "catch": "Marriott points are worth only about 0.7 cents, less than the Amex points you'd spend, and one report says only some members are targeted, so confirm 35% shows before you transfer.",
+   "e": "2026-12-10",
    "f": "MR",
+   "post": "Not published; price the stay first, then transfer.",
+   "t": "MAR",
+   "url": "https://www.doctorofcredit.com/american-express-transfer-bonus-35-to-marriott-11-35-2/",
+   "who": "Amex Membership Rewards members; one report says only some members get the offer."
+  },
+  {
+   "b": 15,
+   "catch": "Qatar's rules about who you can book for can limit family bookings, so check that your travelers can be booked before moving miles.",
+   "e": "2026-12-14",
+   "f": "C1",
+   "note": "1,000-mile minimum",
+   "post": "Not published; check the transfer screen.",
+   "t": "Qatar Privilege Club",
+   "url": "https://www.point.me/insights/current-transfer-bonuses/",
+   "who": "Capital One miles cardholders; no other limits listed."
+  },
+  {
+   "b": 10,
+   "catch": "Only 10%, so it's not worth moving points unless you've already found a LifeMiles award; transfers are final.",
+   "e": "2026-12-16",
+   "f": "MR",
+   "post": "Not published; check the transfer screen.",
    "t": "Avianca LifeMiles",
-   "b": 10,
-   "e": "2026-12-16"
+   "url": "https://awardwallet.com/news/credit-card-transfer-bonuses/",
+   "who": "U.S.-based Amex Membership Rewards members; no minimum listed."
   },
   {
-   "f": "UR",
-   "t": "VS",
    "b": 40,
-   "e": "2026-12-30"
+   "catch": "Virgin award taxes and surcharges can run $500-600 on U.S.-London business awards, so price the ticket before you transfer; transfers are final.",
+   "e": "2026-12-30",
+   "f": "UR",
+   "note": "Ends 11:59 pm ET; 1,000-point steps",
+   "post": "Usually by the next business day, but can take up to 7 business days.",
+   "t": "VS",
+   "url": "https://www.virginatlantic.com/en-US/flying-club/earn-points/chase-ultimate-rewards",
+   "who": "Eligible Chase Ultimate Rewards cardmembers; the sources list no other limits."
   },
   {
-   "f": "UR",
-   "t": "AC",
    "b": 10,
+   "catch": "Only the primary cardmember's own Aeroplan account gets the bonus (not an authorized user's), and it's capped at 25,000 bonus points per calendar year.",
    "e": "2026-12-31",
-   "note": "Only with select Chase cards, 50k+ transfer"
+   "f": "UR",
+   "note": "Only with a Chase Aeroplan card; 50,000+ per transfer",
+   "post": "Bonus can take up to 7 days after the transfer and may post separately.",
+   "t": "AC",
+   "url": "https://aircanada.com/us/en/aco/home/aeroplan/credit-cards/chase/chase10-faq.html",
+   "who": "Primary holder of a Chase Aeroplan card with the card linked to the Aeroplan number."
   }
  ],
  "news": [
   {
+   "b": "The pass moves into a new Platinum tier (140k tier points a year) and card welcome bonuses stop counting. Passes earned in 2026 stay valid through Dec 31, 2027.",
    "d": "2026-12-02",
+   "do": "If a pass is the goal, finish qualifying under the 2026 rules before Dec 31.",
    "k": "rule",
    "t": "Southwest Companion Pass gets much harder Jan 1, 2027",
-   "b": "The pass moves into a new Platinum tier (140k tier points/yr) and card welcome bonuses stop counting. Passes earned in 2026 stay valid through Dec 31, 2027.",
    "tags": [
-    "air:WN"
+    "air:WN",
+    "card:wn"
+   ],
+   "url": "https://nerdwallet.com/travel/news/southwest-rapid-rewards-2027-changes"
+  },
+  {
+   "b": "Southwest's own FAQ says the card must be approved on or before Dec 2, 2026 for its welcome bonus to count toward a Companion Pass. You can't get the bonus if you hold a Southwest personal card or earned one in the last 24 months.",
+   "d": "2026-11-30",
+   "do": "Today (Dec 2) is the last day to be approved. Otherwise, skip it.",
+   "k": "deal",
+   "t": "Last call: Southwest card bonuses count toward Companion Pass only if approved by Dec 2",
+   "tags": [
+    "air:WN",
+    "card:wn"
+   ],
+   "url": "https://www.southwest.com/rapid-rewards/2027/help/"
+  },
+  {
+   "d": "2026-11-30",
+   "k": "rule",
+   "t": "British Airways Household Account: pool Avios with up to 7 people",
+   "b": "BA lets up to seven people (kids included) pool Avios in one household account, and no longer requires everyone to live at the same address. Members must stay at least six months.",
+   "do": "If two or more of you collect Avios, the head of household can set this up free on ba.com.",
+   "url": "https://www.britishairways.com/content/the-british-airways-club/about-the-club/household-accounts",
+   "tags": [
+    "air:AVIOS"
    ]
   },
   {
+   "b": "Both bonuses are still live, but the Marriott one is weak value and Virgin awards can carry big taxes. Transfers are one-way.",
    "d": "2026-11-23",
+   "do": "Only transfer when you have a specific booking priced.",
    "k": "deal",
    "t": "Amex → Marriott +35% through Dec 10; Chase → Virgin Atlantic +40% through Dec 30",
-   "b": "Only transfer when you have a specific booking in mind — transfers are one-way.",
    "tags": [
     "cur:MR",
     "cur:UR"
-   ]
+   ],
+   "url": "https://awardwallet.com/news/credit-card-transfer-bonuses/"
   },
   {
-   "d": "2026-10-15",
-   "k": "rule",
-   "t": "Hyatt points can now be shared online",
-   "b": "One transfer per month, six a year, up to 525,000 points a year — no paper form.",
+   "b": "Linking SkyMiles and World of Hyatt is free for any member. Delta Medallions earn 1 mile per $1 at Hyatt, and Hyatt members earn on Delta premium-cabin flights only. Delta awards arrive as Hyatt milestone choices on Jan 1, 2027.",
+   "d": "2026-11-16",
+   "do": "Link accounts at delta.com/WorldOfHyatt if you use both.",
+   "k": "deal",
+   "t": "Delta and Hyatt link up: earn on both",
    "tags": [
+    "air:DL",
     "hot:HY"
-   ]
+   ],
+   "url": "https://news.delta.com/delta-and-hyatt-launch-new-benefits-and-experiences-skymilesr-and-world-hyatt-members"
   },
   {
-   "d": "2026-11-15",
-   "k": "rule",
-   "t": "American–Hyatt partnership ends",
-   "b": "Earning Hyatt points/benefits through the AA partnership ends Dec 31, 2026.",
+   "b": "The fee goes from $99 to $150 at your first renewal after that date, with new credits (inflight, Global Entry/TSA, Walmart+). The old 25% inflight discount ends, and the bigger flight discount needs $20,000 of spend.",
+   "d": "2026-10-28",
+   "do": "Before renewal, decide if the credits are worth $150, or ask Citi about a no-fee switch.",
+   "k": "fee",
+   "t": "AAdvantage Platinum Select and Business fee rises to $150 on Jan 24, 2027",
    "tags": [
     "air:AA",
+    "card:aa"
+   ],
+   "url": "https://www.consumeraffairs.com/news/american-airlines-is-raising-credit-card-fees-by-52-but-adding-new-perks-102826.html"
+  },
+  {
+   "b": "Up to six sends and six receives a year (one each per month), capped at 525,000 points a year each way. Accounts must be at least 60 days old, and Hyatt can reverse transfers it finds suspicious.",
+   "d": "2026-10-15",
+   "do": "Nothing to do",
+   "k": "rule",
+   "t": "Hyatt points can now be shared online",
+   "tags": [
     "hot:HY"
-   ]
+   ],
+   "url": "https://frequentmiler.com/awesome-news-hyatt-points-transfers-can-be-done-online/"
   },
   {
-   "d": "2026-02-01",
+   "b": "New credits (dining and a $100 airline credit) come with it, but Platinum now needs $15,000 spend, and the no-fee card's free fourth night needs $5,000 spend. The Business card goes to $200.",
+   "d": "2026-10-01",
+   "do": "Check your renewal date and whether you'll use the new credits.",
    "k": "fee",
-   "t": "Venture X lounge guests now cost money",
-   "b": "Since Feb 1, 2026: $45 per adult / $25 per child at Capital One Lounges, $35 at Priority Pass; authorized users pay $125/yr for lounge access.",
+   "t": "IHG Premier card fee rises $99 to $150 in 2027; Platinum no longer automatic",
    "tags": [
-    "card:vx"
-   ]
-  },
-  {
-   "d": "2026-06-01",
-   "k": "fee",
-   "t": "Premium card fees: Sapphire Reserve $795, Amex Platinum $895, Venture X $395",
-   "b": "Sapphire Preferred stays $95 and its hotel credit doubled to $100 in June 2026.",
-   "tags": []
-  },
-  {
-   "d": "2026-01-01",
-   "k": "free",
-   "t": "National parks: Senior lifetime pass still $80 (62+)",
-   "b": "US resident annual pass $80; nonresidents pay $250 or $100 extra at 11 big parks. Fee-free days are now for US residents only.",
-   "tags": []
-  },
-  {
-   "d": "2026-01-01",
-   "k": "free",
-   "t": "Bank of America cardholders: free museums the 1st full weekend each month",
-   "b": "Museums on Us — one free general admission per cardholder with photo ID.",
-   "tags": [
-    "card:boa"
-   ]
+    "hot:IHG",
+    "card:ihg"
+   ],
+   "url": "https://onemileatatime.com/news/ihg-chase-credit-card-changes/"
   },
   {
    "d": "2026-10-01",
@@ -129,6 +183,25 @@
    ]
   },
   {
+   "b": "Hyatt members who linked by Nov 15 can still earn AAdvantage awards through Dec 31, 2026; AAdvantage members keep earning Hyatt awards until Feb 28, 2027. You can still earn 500 miles instead of Hyatt points per stay.",
+   "d": "2026-09-09",
+   "do": "Pick any AAdvantage milestone awards before Dec 31 if you're a Hyatt member.",
+   "k": "rule",
+   "t": "American–Hyatt partnership ends",
+   "tags": [
+    "air:AA",
+    "hot:HY"
+   ],
+   "url": "https://newsroom.hyatt.com/AirlineUpdate"
+  },
+  {
+   "d": "2026-06-01",
+   "k": "fee",
+   "t": "Premium card fees: Sapphire Reserve $795, Amex Platinum $895, Venture X $395",
+   "b": "Sapphire Preferred stays $95 and its hotel credit doubled to $100 in June 2026.",
+   "tags": []
+  },
+  {
    "d": "2026-02-07",
    "k": "rule",
    "t": "Bilt now has three cards: Blue, Obsidian and Palladium",
@@ -140,14 +213,30 @@
    ]
   },
   {
-   "d": "2026-11-30",
-   "k": "rule",
-   "t": "British Airways Household Account: pool Avios with up to 7 people",
-   "b": "BA lets up to seven people (kids included) pool Avios in one household account, and no longer requires everyone to live at the same address. Members must stay at least six months.",
-   "do": "If two or more of you collect Avios, the head of household can set this up free on ba.com.",
-   "url": "https://www.britishairways.com/content/the-british-airways-club/about-the-club/household-accounts",
+   "d": "2026-02-01",
+   "k": "fee",
+   "t": "Venture X lounge guests now cost money",
+   "b": "Since Feb 1, 2026: $45 per adult / $25 per child at Capital One Lounges, $35 at Priority Pass; authorized users pay $125/yr for lounge access.",
    "tags": [
-    "air:AVIOS"
+    "card:vx"
+   ]
+  },
+  {
+   "b": "The US resident annual pass is $80; the senior annual pass is $20. Nonresidents pay $250 for the annual pass or $100 extra at 11 big parks, and fee-free days are now for US residents only.",
+   "d": "2026-01-01",
+   "do": "Nothing to do",
+   "k": "free",
+   "t": "National parks: Senior lifetime pass still $80 (62+)",
+   "tags": [],
+   "url": "https://www.nps.gov/planyourvisit/passes.htm"
+  },
+  {
+   "d": "2026-01-01",
+   "k": "free",
+   "t": "Bank of America cardholders: free museums the 1st full weekend each month",
+   "b": "Museums on Us — one free general admission per cardholder with photo ID.",
+   "tags": [
+    "card:boa"
    ]
   }
  ],
@@ -177,6 +266,44 @@
   "WYN": 0.55,
   "CH": 0.8,
   "ACC": 2.2
+ },
+ "fees": {
+  "csp": 95,
+  "csr": 795,
+  "cfu": 0,
+  "cff": 0,
+  "amxg": 325,
+  "amxp": 895,
+  "bcp": 95,
+  "bce": 0,
+  "hh": 0,
+  "hsur": 150,
+  "hasp": 550,
+  "dlg": 150,
+  "dlp": 350,
+  "vx": 395,
+  "v": 95,
+  "savor": 0,
+  "csprem": 95,
+  "cdc": 0,
+  "ccc": 0,
+  "aa": 150,
+  "costco": 0,
+  "wfa": 0,
+  "ua": 150,
+  "wn": 99,
+  "mb": 95,
+  "hy": 95,
+  "ihg": 99,
+  "asc": 95,
+  "asum": 395,
+  "boa": 0,
+  "b6": 99,
+  "amtk": 99,
+  "biltb": 0,
+  "bilto": 95,
+  "biltp": 495,
+  "bilt": 0
  },
  "partners": {
   "UR": [
@@ -237,43 +364,5 @@
    "FB",
    "CH"
   ]
- },
- "fees": {
-  "csp": 95,
-  "csr": 795,
-  "cfu": 0,
-  "cff": 0,
-  "amxg": 325,
-  "amxp": 895,
-  "bcp": 95,
-  "bce": 0,
-  "hh": 0,
-  "hsur": 150,
-  "hasp": 550,
-  "dlg": 150,
-  "dlp": 350,
-  "vx": 395,
-  "v": 95,
-  "savor": 0,
-  "csprem": 95,
-  "cdc": 0,
-  "ccc": 0,
-  "aa": 99,
-  "costco": 0,
-  "wfa": 0,
-  "ua": 150,
-  "wn": 99,
-  "mb": 95,
-  "hy": 95,
-  "ihg": 99,
-  "asc": 95,
-  "asum": 395,
-  "boa": 0,
-  "b6": 99,
-  "amtk": 99,
-  "biltb": 0,
-  "bilto": 95,
-  "biltp": 495,
-  "bilt": 0
  }
 }
