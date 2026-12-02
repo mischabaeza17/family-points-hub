@@ -36,7 +36,8 @@ async def main():
         print('backup kept:', await pg.evaluate("!!localStorage.getItem('fph.v2.bak')"))
         # unparseable JSON
         await pg.evaluate("localStorage.setItem('fph.v2','{not json')"); await pg.reload(); await pg.wait_for_timeout(200)
-        print('unparseable -> welcome:', 'Set up my profile' in await pg.inner_text('#view'))
+        print('unparseable -> recovery sheet:', "couldn't read your saved data" in (await pg.inner_text('#sheetIn')).lower(), '| corrupt copy kept:', await pg.evaluate("localStorage.getItem('fph.v2.corrupt')==='{not json'"))
+        await pg.click('[data-act=recover]'); await pg.wait_for_timeout(100)
         # storage full simulation
         await pg.evaluate("(()=>{const o=Storage.prototype.setItem;Object.defineProperty(Storage.prototype,'setItem',{configurable:true,value:function(k,v){if(k==='fph.v2')throw new DOMException('full','QuotaExceededError');return o.call(this,k,v)}})})()")
         await pg.click('[data-act=intake]'); await pg.fill('#i-name','Q'); 

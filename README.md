@@ -17,3 +17,9 @@ Your profile is saved only on your phone. Credit answers, spending and fee dates
 A Claude scheduled task runs every Sunday evening. It updates transfer bonuses, rule changes, card fees and point values in `feed.json`, so nobody needs to edit anything. To change how the app works, ask Claude in Miguel's account.
 
 Educational tool, not financial advice. Check current terms with each issuer.
+
+## Making app changes (for Claude or anyone helping)
+- The app source is one file: `src/hub.html`. Edit that, never `index.html` or `app.js` directly.
+- Then run `python3 tools/build.py src/hub.html .` It writes `index.html` and `app.js` with a strict security policy (no inline scripts allowed).
+- Run the tests in `tests/` (Playwright + Chrome), then commit `src/hub.html`, `index.html` and `app.js` together.
+- The weekly refresh only edits `feed.json`. Every feed item is checked when the app loads, and bad items are dropped.

@@ -115,6 +115,165 @@
    "tags": [
     "card:boa"
    ]
+  },
+  {
+   "d": "2026-10-01",
+   "k": "rule",
+   "t": "Sapphire Preferred: Hyatt transfers now 4:3, anniversary bonus gone",
+   "b": "Since Oct 1, 2026 every Sapphire Preferred and Ink Business Preferred cardholder transfers Chase points to Hyatt at 4:3 (1,000 → 750). Sapphire Reserve keeps 1:1. The card also earns 3x at gas stations now.",
+   "do": "If someone in your household has Sapphire Reserve, combine Chase points to them before a Hyatt transfer. Otherwise compare Hyatt with other partners first.",
+   "url": "https://www.nerdwallet.com/travel/news/chase-sapphire-preferred-hyatt-transfer-changes",
+   "tags": [
+    "card:csp",
+    "hot:HY"
+   ]
+  },
+  {
+   "d": "2026-02-07",
+   "k": "rule",
+   "t": "Bilt now has three cards: Blue, Obsidian and Palladium",
+   "b": "The old Bilt Mastercard was replaced by the no-fee Blue, the $95 Obsidian (3x dining or groceries) and the $495 Palladium (2x everywhere, lounges). You can hold only one Bilt card.",
+   "do": "If you had the old Bilt card, check which new card it moved to and update it in Wallet.",
+   "url": "https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview",
+   "tags": [
+    "card:bilt"
+   ]
+  },
+  {
+   "d": "2026-11-30",
+   "k": "rule",
+   "t": "British Airways Household Account: pool Avios with up to 7 people",
+   "b": "BA lets up to seven people (kids included) pool Avios in one household account, and no longer requires everyone to live at the same address. Members must stay at least six months.",
+   "do": "If two or more of you collect Avios, the head of household can set this up free on ba.com.",
+   "url": "https://www.britishairways.com/content/the-british-airways-club/about-the-club/household-accounts",
+   "tags": [
+    "air:AVIOS"
+   ]
   }
- ]
+ ],
+ "vals": {
+  "UR": 2.05,
+  "MR": 2,
+  "C1": 1.85,
+  "TY": 1.9,
+  "WF": 1.75,
+  "BILT": 2.2,
+  "CASH": 1,
+  "UA": 1.2,
+  "AA": 1.45,
+  "DL": 1.2,
+  "WN": 1.25,
+  "B6": 1.35,
+  "AS": 1.6,
+  "AC": 1.4,
+  "AVIOS": 1.35,
+  "FB": 1.45,
+  "VS": 1.5,
+  "AMTK": 2.5,
+  "HH": 0.4,
+  "MAR": 0.7,
+  "HY": 1.65,
+  "IHG": 0.55,
+  "WYN": 0.55,
+  "CH": 0.8,
+  "ACC": 2.2
+ },
+ "partners": {
+  "UR": [
+   "UA",
+   "WN",
+   "B6",
+   "AC",
+   "FB",
+   "AVIOS",
+   "VS",
+   "HY",
+   "IHG",
+   "MAR"
+  ],
+  "MR": [
+   "DL",
+   "B6",
+   "AC",
+   "FB",
+   "AVIOS",
+   "VS",
+   "HH",
+   "MAR",
+   "CH"
+  ],
+  "C1": [
+   "AC",
+   "FB",
+   "AVIOS",
+   "VS",
+   "WYN",
+   "CH",
+   "ACC"
+  ],
+  "TY": [
+   "AA",
+   "B6",
+   "FB",
+   "VS",
+   "WYN",
+   "CH",
+   "ACC"
+  ],
+  "BILT": [
+   "UA",
+   "AS",
+   "AC",
+   "FB",
+   "AVIOS",
+   "VS",
+   "HY",
+   "IHG",
+   "MAR",
+   "HH"
+  ],
+  "WF": [
+   "AVIOS",
+   "FB",
+   "CH"
+  ]
+ },
+ "fees": {
+  "csp": 95,
+  "csr": 795,
+  "cfu": 0,
+  "cff": 0,
+  "amxg": 325,
+  "amxp": 895,
+  "bcp": 95,
+  "bce": 0,
+  "hh": 0,
+  "hsur": 150,
+  "hasp": 550,
+  "dlg": 150,
+  "dlp": 350,
+  "vx": 395,
+  "v": 95,
+  "savor": 0,
+  "csprem": 95,
+  "cdc": 0,
+  "ccc": 0,
+  "aa": 99,
+  "costco": 0,
+  "wfa": 0,
+  "ua": 150,
+  "wn": 99,
+  "mb": 95,
+  "hy": 95,
+  "ihg": 99,
+  "asc": 95,
+  "asum": 395,
+  "boa": 0,
+  "b6": 99,
+  "amtk": 99,
+  "biltb": 0,
+  "bilto": 95,
+  "biltp": 495,
+  "bilt": 0
+ }
 }
