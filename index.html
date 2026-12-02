@@ -37,15 +37,18 @@ header{position:sticky;top:0;z-index:5;background:var(--seaD);color:#fff;padding
 .chip{flex:none;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600}
 .chip[aria-pressed=true]{background:#fff;color:var(--seaD);border-color:#fff}
 .chip.add{border-style:dashed}
+.chip{display:inline-flex;align-items:center;gap:6px}.av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:.8rem;font-weight:800}
+.actgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.focus .rec{border-left-width:8px;padding:16px}.focus .rec h3{font-size:1.2rem}
+details.more>summary{color:var(--sea)}
 .icon-btn{background:transparent;border:0;color:#fff;min-width:44px;min-height:44px;font-size:1.2rem}
 main{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px)}
 .grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:860px){.grid.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-.ticket{position:relative;background:var(--sea);color:#fff;border-radius:20px;padding:20px 20px 16px;overflow:hidden}
-.ticket:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 64px);border-top:2px dashed rgba(255,255,255,.35)}
+.ticket{position:relative;background:light-dark(#0b4f5c,#0f5a64);color:#fff;border-radius:20px;padding:20px 20px 16px;overflow:hidden}
 .ticket .big{font-size:clamp(2.4rem,9vw,3.6rem);font-weight:800;line-height:1;margin:.15em 0}
-.ticket .stub{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:.92rem}
+.ticket .stub{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:2px dashed rgba(255,255,255,.35);font-size:.92rem}
 .ticket .stub b{display:block;font-size:1.15rem}
 .ticket .plane{position:absolute;right:-10px;top:-10px;width:150px;opacity:.18}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -117,8 +120,8 @@ td.n{text-align:right;white-space:nowrap}
 {
 /* ================= DATA (verified Dec 2, 2026; refreshed weekly via config/feed) ================= */
 const AS_OF='2026-12-02';
-const APP_VERSION='2026.12.02-3';
-const WHATSNEW=['Game mode: badges, levels, streaks and a family leaderboard','Idea board with "Surprise me" — see who in the family is interested','Tips and trip plans adapt to kids, pets and mobility needs','2-minute check-in, and reminders that skip ones you already added','Bill payer option: your partner can handle the credit questions'];
+const APP_VERSION='2026.12.02-4';
+const WHATSNEW=['Game mode: badges, levels, streaks and a family leaderboard','Idea board with "Surprise me" — see who in the family is interested','Tips and trip plans adapt to kids, pets and mobility needs','2-minute check-in, and reminders that skip ones you already added','Bill payer option: your partner can handle the credit questions','Cleaner home screen: one focus task, skip buttons in setup, dark-mode fixes'];
 const CUR={UR:{n:'Chase Ultimate Rewards',c:2.05},MR:{n:'Amex Membership Rewards',c:2.0},C1:{n:'Capital One Miles',c:1.85},TY:{n:'Citi ThankYou',c:1.9},WF:{n:'Wells Fargo Rewards',c:1.75},BILT:{n:'Bilt Points',c:2.2},CASH:{n:'Cash back',c:1.0},
 UA:{n:'United MileagePlus',c:1.2},AA:{n:'American AAdvantage',c:1.45},DL:{n:'Delta SkyMiles',c:1.2},WN:{n:'Southwest Rapid Rewards',c:1.25},B6:{n:'JetBlue TrueBlue',c:1.35},AS:{n:'Alaska/Hawaiian Atmos',c:1.6},AC:{n:'Air Canada Aeroplan',c:1.4},AVIOS:{n:'British Airways Avios',c:1.35},FB:{n:'Air France-KLM Flying Blue',c:1.45},VS:{n:'Virgin Atlantic',c:1.5},AMTK:{n:'Amtrak Guest Rewards',c:2.5},
 HH:{n:'Hilton Honors',c:0.4},MAR:{n:'Marriott Bonvoy',c:0.7},HY:{n:'World of Hyatt',c:1.65},IHG:{n:'IHG One Rewards',c:0.55},WYN:{n:'Wyndham Rewards',c:0.55},CH:{n:'Choice Privileges',c:0.8},ACC:{n:'Accor ALL',c:2.2}};
@@ -246,7 +249,7 @@ const isAndroid=/Android/i.test(navigator.userAgent);
 function loadLocal(){try{let j=JSON.parse(localStorage.getItem(LS)||'null');if(!j){const old=JSON.parse(localStorage.getItem('fph.v1')||'{}');j={people:old.people||{}};Object.values(j.people).forEach(p=>{if(p&&!p.shared)p.local=true})}
   if(j.people&&typeof j.people==='object')S.people=j.people;if(j.sel)S.sel=j.sel}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({people:S.people,sel:S.sel}))}catch(e){}}
-async function savePerson(p){p.updated=Date.now();S.people[p.id]=p;saveLocal()}
+async function savePerson(p){MEMO.clear();p.updated=Date.now();S.people[p.id]=p;saveLocal()}
 async function removePerson(id){delete S.people[id];saveLocal()}
 function norm(p){p=Object.assign({game:{on:false,xp:0,badges:[]},ideas:[],kids:{},pet:'none',access:'none',remAdded:[],cards:[],bal:[],goals:[],trips:[],certs:[],air:[],hot:[],dreams:[],ints:[],spend:{},credit:{},work:{},fb:{},log:[],hist:[],stats:{},mode:'coach',share:{bal:true,goals:true,trips:true}},p);
   ['cards','bal','goals','trips','log','hist','certs'].forEach(k=>{if(!Array.isArray(p[k]))p[k]=[]});p.certs=p.certs.filter(c=>c&&typeof c==='object');
@@ -299,7 +302,8 @@ function balValue(p){return p.bal.reduce((s,b)=>s+num(b.amt)*(CUR[b.p]?cppFor(p,
 function perkValue(p,c){return(c.perks||[]).reduce((s,k)=>{if(!k.need)return s+k.v;const[t,b]=k.need.split(':');return s+((t==='air'?p.air:p.hot).includes(b)?k.v:0)},0)}
 function feeCheck(p){return held(p).filter(c=>c.fee>0).map(c=>{const without=held(p).filter(x=>x!==c);const add=yearEarn(p)-yearEarn(p,without);const val=add+perkValue(p,c)*(p.usesPerks===false?.4:.8);return{c,val,ok:val>=c.fee}})}
 function eligible(p){const cr=p.credit||{};return !(cr.payFull==='no'||cr.loan)}
-function nextCards(p){if(!eligible(p))return[];const cr=p.credit||{};const lim=num(p.feeOK)||(p.feeOK===0?0:100);const have=new Set(p.cards.map(c=>c.id));const base=yearEarn(p);
+function nextCards(p){return memo('n'+p.id,()=>nextCards0(p))}
+function nextCards0(p){if(!eligible(p))return[];const cr=p.credit||{};const lim=num(p.feeOK)||(p.feeOK===0?0:100);const have=new Set(p.cards.map(c=>c.id));const base=yearEarn(p);
   const fam=people().filter(x=>x.id!==p.id);
   return CARDS.filter(c=>!have.has(c.id)&&c.fee<=lim&&c.id!=='boa'&&!(c.bank==='Chase'&&num(cr.opened24)>=5)).map(c=>{
     const list=held(p).concat([c]);let up=yearEarn(p,list)-base+perkValue(p,c)*.7-c.fee;
@@ -325,7 +329,9 @@ function score(p){const parts=[];const d=p.balUpdated?(Date.now()-p.balUpdated)/
   let total=parts.reduce((s,x)=>s+x[2],0);if(cr.payFull==='no')total=Math.min(total,45);return{total,parts}}
 function hasTag(p,tag){const[t,v]=tag.split(':');return t==='air'?p.air.includes(v):t==='hot'?p.hot.includes(v):t==='cur'?held(p).some(c=>c.cur===v)||p.bal.some(b=>b.p===v):t==='card'?p.cards.some(c=>c.id===v):false}
 function activeDeals(){return(S.feed.deals||[]).filter(d=>daysTo(d.e)>=0)}
-function recs(p){const R=[];const add=(id,pri,cat,title,doit,why,steps,link)=>R.push({id,pri,cat,title,doit,why,steps:steps||[],link});const cr=p.credit||{};
+const MEMO=new Map();function memo(k,f){if(!MEMO.has(k))MEMO.set(k,f());return MEMO.get(k)}
+function recs(p){return memo('r'+p.id,()=>recs0(p))}
+function recs0(p){const R=[];const add=(id,pri,cat,title,doit,why,steps,link)=>R.push({id,pri,cat,title,doit,why,steps:steps||[],link});const cr=p.credit||{};
   if(cr.payFull==='no')add('payfull',99,'credit','Pay balances in full before chasing points','Set autopay to "statement balance".','Card interest (often 20%+) costs far more than any reward earns. Points only make sense when you never pay interest.',['Turn on autopay for the full statement balance','Pay the highest-rate card first','Pause new cards until balances are zero']);
   p.bal.forEach(b=>{const dd=daysTo(b.exp);if(dd<=90)add('exp-'+b.p,dd<=30?97:90,'waste',`${CUR[b.p]?.n||b.p}: ${num(b.amt).toLocaleString()} points expire in ${Math.max(0,dd)} days`,'Earn or spend any amount in this program to reset the clock.','Most programs extend the expiration date with any activity.',['Buy one meal through the program\'s dining program, or one item through its shopping portal','Or redeem for a trip now','Then update the expiration date here'])});
   p.cards.forEach(h=>{const c=card(h.id);if(!c||!c.fee||!h.feeMonth)return;const now=new Date();let dt=new Date(now.getFullYear(),num(h.feeMonth)-1,1);if(dt<new Date(now.getFullYear(),now.getMonth(),1))dt.setFullYear(dt.getFullYear()+1);const dd=(dt-now)/864e5;
@@ -372,8 +378,8 @@ function recs(p){const R=[];const add=(id,pri,cat,title,doit,why,steps,link)=>R.
 
 /* ================= RENDER ================= */
 function setTheme(){const p=cur();document.documentElement.classList.toggle('lg',!!(p&&p.large))}
-function chips(){const ps=people();$('#chips').innerHTML=(ps.length>1||ps.length===0?`<button class="chip" role="tab" data-sel="fam" aria-pressed="${S.sel==='fam'}">Family</button>`:'')+ps.map(p=>`<button class="chip" role="tab" data-sel="${esc(p.id)}" aria-pressed="${S.sel===p.id}">${esc(p.name||'Someone')}</button>`).join('')+`<button class="chip add" data-act="intake">+ Add person</button>`}
-function render(){if(S.sel!=='fam'&&!S.people[S.sel])S.sel='fam';if(S.sel==='fam'&&people().length===1)S.sel=people()[0].id;setTheme();chips();
+function chips(){const ps=people();$('#chips').innerHTML=(ps.length>1||ps.length===0?`<button class="chip" role="tab" data-sel="fam" aria-pressed="${S.sel==='fam'}">Family</button>`:'')+ps.map(p=>`<button class="chip" role="tab" data-sel="${esc(p.id)}" aria-pressed="${S.sel===p.id}"><span class="av" style="background:hsl(${[...p.id].reduce((h,c)=>h+c.charCodeAt(0),0)*47%360} 55% 45%)">${esc((p.name||'?').slice(0,1).toUpperCase())}</span>${esc(p.name||'Someone')}${p.shared?' <small>·shared</small>':''}</button>`).join('')+`<button class="chip add" data-act="intake">+ Add person</button>`}
+function render(){MEMO.clear();if(S.sel!=='fam'&&!S.people[S.sel])S.sel='fam';if(S.sel==='fam'&&people().length===1)S.sel=people()[0].id;setTheme();chips();
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===S.tab?'page':'false'));
   const v=$('#view');const ps=people();
   if(!ps.length){v.innerHTML=welcome();return}
@@ -394,18 +400,18 @@ function viewToday(){const p=cur();if(!p)return viewFamily();
   const tip=adaptTip(p);
   if(false)return`<div class="ticket"><div>Hi ${esc(p.name)} 👋</div><div class="big">${money(val)}</div><div>in travel value, managed for you.</div><div class="stub"><div><b>${ng?Math.round(ng.pct)+'%':'—'}</b>${ng?esc(ng.t.n):'no trip goal yet'}</div></div></div><div class="card" style="margin-top:14px"><h2>Which card to use</h2>${cheat(p)}</div>`;
   return`<div class="grid two"><div class="list">
-<div class="ticket"><svg class="plane" viewBox="0 0 24 24" fill="#fff"><path d="M2 16l20-8-6 12-3-5-5-2z"/></svg><div>${esc(p.name)}, your points are worth about</div><div class="big">${money(val)}</div><div>${val>=400?`≈ ${Math.floor(val/400).toLocaleString()} domestic round-trip flight${Math.floor(val/400)>1?'s':''}`:'Add balances to see your trip value'}</div>
-<div class="stub"><div><b>${money(earn)}</b>earned / yr now</div><div><b>${!eligible(p)?'Paused':opt>0?'+'+money(opt):'Maxed'}</b>${!eligible(p)?'new cards':'possible / yr'}</div><div><b>${sc}</b>health score</div></div></div>
+<div class="ticket"><svg class="plane" viewBox="0 0 24 24" fill="#fff"><path d="M2 16l20-8-6 12-3-5-5-2z"/></svg><div>${esc(p.name)}, your points are worth about</div><div class="big">${val?money(val):'—'}</div><div>${!val?'Import your points to see what they\'re worth':val>=400?`≈ ${Math.floor(val/400).toLocaleString()} domestic round-trip flight${Math.floor(val/400)>1?'s':''}`:'Add balances to see your trip value'}</div>${!val?'<button class="btn" style="background:#fff;color:var(--seaD);margin-top:10px" data-act="easyimport">Import points</button>':''}
+<div class="stub"><div><b>${spendTotal(p)?money(earn):'—'}</b>${spendTotal(p)?'earned / yr now':'add spending to estimate'}</div><div><b>${!spendTotal(p)?'—':!eligible(p)?'Paused':opt>0?'+'+money(opt):'Maxed'}</b>${!eligible(p)?'new cards':'possible / yr'}</div><div><b>${sc}</b>health score</div></div></div>
 ${ng?`<div class="card"><div class="spread"><h3>${esc(ng.t.n)}</h3><b>${Math.round(ng.pct)}%</b></div><div class="bar"><i style="width:${ng.pct}%"></i></div><p class="mut">${ng.months===0?'You have enough — time to book!':ng.months===Infinity?'Add spending to estimate pace.':`About ${ng.months} month${ng.months>1?'s':''} to go at your current pace ${ng.onTrack?'— on track ✓':'— behind your date'}.`}</p></div>`:''}
 ${gameCard(p)}${tip}
-<div class="row"><button class="btn coral" data-act="checkin">2-minute check-in</button><button class="btn" data-share="${esc(p.id)}">Share my family card</button><button class="btn alt" data-act="remind">Phone reminders</button></div>${travelParty(p)?`<p class="mut">Traveling with ${esc(travelParty(p))} — tips and trip plans are tailored to that.</p>`:''}
-</div><div class="list"><h2>${p.mode==='coach'?'Your next best moves':'Do these'}</h2>${show.length?show.map(r=>recCard(r,p)).join(''):'<div class="card">All caught up. Nice work.</div>'}</div></div>`}
+<div class="actgrid"><button class="btn coral" data-act="checkin">2-minute check-in</button><button class="btn" data-share="${esc(p.id)}">Share my family card</button><button class="btn alt" data-act="remind">Phone reminders</button></div>${travelParty(p)?`<p class="mut">Traveling with ${esc(travelParty(p))} — tips and trip plans are tailored to that.</p>`:''}
+</div><div class="list"><h2>${p.mode==='coach'?'Your next best moves':'Do these'}</h2>${show.length?`<div class="focus"><small class="mut">This week's one thing</small>${recCard(show[0],p)}</div>${show.length>1?`<details class="more" ${p.mode==='coach'?'open':''}><summary>${show.length-1} more suggestion${show.length>2?'s':''}</summary><div class="list" style="margin-top:8px">${show.slice(1).map(r=>recCard(r,p)).join('')}</div></details>`:''}`:'<div class="card">All caught up. Nice work.</div>'}</div></div>`}
 function optimalUplift(p){const n=nextCards(p);return n.length?n[0].up:0}
 function adaptTip(p){const st=p.stats||{};if(p.mode==='coach'&&(st.done||0)>=6&&(st.why||0)<=1)return`<div class="banner">You mostly tap "Done" without reading the details. Want a simpler view? <button class="btn alt" data-mode="auto">Switch to "Just tell me"</button></div>`;
   if(p.mode==='auto'&&(st.why||0)>=5)return`<div class="banner">You like the details — <button class="btn alt" data-mode="coach">switch to Coach mode</button> for explanations by default.</div>`;return''}
 function viewFamily(){const ps=people();const tot=ps.reduce((s,p)=>s+balValue(p),0);
   const fgoals=ps.flatMap(p=>p.goals.filter(g=>g.family).map(g=>({p,g,c:goalCalc(p,g)})));
-  return`<div class="grid two"><div class="list"><div class="ticket"><svg class="plane" viewBox="0 0 24 24" fill="#fff"><path d="M2 16l20-8-6 12-3-5-5-2z"/></svg><div>The family's shared points are worth</div><div class="big">${money(tot)}</div><div>${Math.floor(tot/400).toLocaleString()} domestic flights' worth</div><div class="stub"><div><b>${ps.length}</b>travelers</div><div><b>${ps.filter(p=>p.shared).length}</b>family cards</div><div><b>${refMatches().length}</b>referral matches</div></div></div>
+  return`<div class="grid two"><div class="list"><div class="ticket"><svg class="plane" viewBox="0 0 24 24" fill="#fff"><path d="M2 16l20-8-6 12-3-5-5-2z"/></svg><div>The family's shared points are worth</div><div class="big">${tot?money(tot):'—'}</div><div>${tot?Math.floor(tot/400).toLocaleString()+" domestic flights' worth":'Shows up as family members share their cards'}</div><div class="stub"><div><b>${ps.length}</b>travelers</div><div><b>${ps.filter(p=>p.shared).length}</b>family cards</div><div><b>${refMatches().length}</b>referral matches</div></div></div>
 ${fgoals.map(x=>`<div class="card"><div class="spread"><h3>${esc(x.c.t.n)} <small>(${esc(x.p.name)} · family)</small></h3><b>${Math.round(x.c.pct)}%</b></div><div class="bar"><i style="width:${x.c.pct}%"></i></div></div>`).join('')}
 ${shareHub()}${tripCal()}${ideaBoard(null)}${leaderboard()}</div>
 <div class="list"><h2>Family members</h2>${ps.map(p=>p.shared?`<div class="card"><div class="spread"><h3>${esc(p.name)}</h3><span class="tag">family card</span></div><p class="mut">${travelParty(p)?esc(travelParty(p))+' · ':''}${money(balValue(p))} shared · updated ${daysAgo(p.sharedAt)} · credit & spending stay private on their phone</p><button class="btn alt" data-sel="${esc(p.id)}">Open</button></div>`:`<div class="card"><div class="spread"><h3>${esc(p.name)}</h3><span class="tag">${score(p).total}/100</span></div><p class="mut">On this phone · ${money(balValue(p))} in points</p>${recs(p)[0]?`<p><b>Next:</b> ${esc(recs(p)[0].title)}</p>`:''}<div class="row"><button class="btn alt" data-sel="${esc(p.id)}">Open</button><button class="btn" data-share="${esc(p.id)}">Share family card</button></div></div>`).join('')}
@@ -577,7 +583,8 @@ const STEPS=[
 ()=>`<h2>Rough monthly spending</h2><p class="mut">Best guess is fine — it powers the "which card" math.</p>${CATS.map(([k,l])=>`<label for="s-${k}">${l} ($/month)</label><input id="s-${k}" inputmode="numeric" data-f="spend.${k}" value="${esc(D.spend[k]||'')}" placeholder="0">`).join('')}`,
 ()=>`<h2>Credit check-in</h2><label>Who pays the credit card bills?</label>${optBtns([['me','I do'],['partner','My partner','Skip the bill questions'],['shared','We share it']],D.credit.payer||'me','credit.payer')}<label>Do you (or your partner) pay cards in full every month?</label>${optBtns([['yes','Always'],['usually','Usually'],['no','Not right now']],D.credit.payFull,'credit.payFull')}<label>New cards opened in the last 2 years</label>${optBtns([['0','0–1'],['3','2–4'],['5','5 or more']],String(D.credit.opened24??''),'credit.opened24')}<label>Mortgage or car loan in the next 12 months?</label>${optBtns([['1','Yes'],['0','No']],D.credit.loan?'1':'0','credit.loan')}<label>Comfort with annual fees</label>${optBtns([['0','None'],['100','Up to $100'],['400','Up to $400'],['9999','Whatever pays off']],String(D.feeOK??''),'feeOK')}`];
 function intake(id){D=norm(JSON.parse(JSON.stringify(id&&S.people[id]?S.people[id]:{id:uid(),created:Date.now(),mode:'coach'})));step=0;drawStep()}
-function drawStep(){if(STEPS[step].toString().includes('What you love doing')&&!D.ints.length){const t=traits(D);if(t.toddlers)D.ints=['Kids activities','Beaches','Theme parks','Food & restaurants'];else if(t.petLarge)D.ints=['Road trips','Hiking & national parks','Food & restaurants'];else if(t.senior)D.ints=['Museums & history','Food & restaurants','Cruises'];if(D.ints.length)D._pre=1}sheet(`<div class="dots">${STEPS.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><form id="stepForm">${STEPS[step]()}<div class="spread" style="margin-top:18px"><button type="button" class="btn ghost" data-step="-1">${step?'Back':'Cancel'}</button><button class="btn coral" type="submit">${step===STEPS.length-1?'Finish':'Next'}</button></div></form>`)}
+const OPTIONAL_STEPS=new Set([3,4,5,6,7]);
+function drawStep(){if(STEPS[step].toString().includes('What you love doing')&&!D.ints.length){const t=traits(D);if(t.toddlers)D.ints=['Kids activities','Beaches','Theme parks','Food & restaurants'];else if(t.petLarge)D.ints=['Road trips','Hiking & national parks','Food & restaurants'];else if(t.senior)D.ints=['Museums & history','Food & restaurants','Cruises'];if(D.ints.length)D._pre=1}sheet(`<div class="spread"><small class="mut">Step ${step+1} of ${STEPS.length}</small>${OPTIONAL_STEPS.has(step)?'<button type="button" class="btn ghost" data-step="skip" style="min-height:34px;padding:4px 12px">Skip for now</button>':''}</div><div class="dots">${STEPS.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><form id="stepForm">${STEPS[step]()}<div class="spread" style="margin-top:18px"><button type="button" class="btn ghost" data-step="-1">${step?'Back':'Cancel'}</button><button class="btn coral" type="submit">${step===STEPS.length-1?'Finish':'Next'}</button></div></form>`)}
 function setPath(o,path,v){const ks=path.split('.');let t=o;while(ks.length>1){const k=ks.shift();t[k]=t[k]||{};t=t[k]}t[ks[0]]=v}
 function readStep(){document.querySelectorAll('#stepForm [data-f]').forEach(el=>{const f=el.dataset.f;let v=el.value.trim();if(f.startsWith('spend.')||f.startsWith('kids.'))v=num(v);if(f==='home')v=v.toUpperCase().replace(/[^A-Z]/g,'');if(f==='name')v=v.slice(0,40);setPath(D,f,v)})}
 async function finishIntake(){if(!D.name){D.name='Traveler'}D.credit.opened24=num(D.credit.opened24);D.feeOK=D.feeOK===''||D.feeOK===undefined?100:num(D.feeOK);
@@ -617,6 +624,7 @@ document.addEventListener('click',async e=>{const ln=e.target.closest('a[data-ad
   const b=e.target.closest('button,[data-sel]');if(!b)return;
   if(b.matches('[data-close]')||b.matches('[data-step="-1"]')&&step===0){closeSheet();return}
   if(b.dataset.step==='-1'){readStep();step--;drawStep();return}
+  if(b.dataset.step==='skip'){readStep();if(step<STEPS.length-1){step++;drawStep()}else finishIntake();return}
   if(b.dataset.sel){S.sel=b.dataset.sel;saveLocal();window.scrollTo(0,0);render();return}
   if(b.dataset.t){S.tab=b.dataset.t;location.hash=S.tab;window.scrollTo(0,0);render();return}
   if(b.dataset.o){const k=b.dataset.o,v=b.dataset.v;
