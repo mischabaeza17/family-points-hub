@@ -24,13 +24,13 @@
 --line:light-dark(#e3ddd0,#22383d);--ok:light-dark(#1d7a4c,#58cf93);--warn:light-dark(#b25d00,#ffb15c);--bad:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{font-size:16px}html.lg{font-size:19px}
+html{font-size:16px}html.lg{font-size:19px}html.xl{font-size:22px}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:150px}
 h1,h2,h3{line-height:1.12;margin:0 0 .4em;text-wrap:balance}h1{font-size:1.9rem;font-weight:800}h2{font-size:1.3rem;font-weight:800}h3{font-size:1.05rem;font-weight:700}
 p{margin:.3em 0 .7em}a{color:var(--sea)}small,.mut{color:var(--mut)}
 button,input,select,textarea{font:inherit;font-size:1rem;color:inherit}
 button{cursor:pointer}
-header{position:sticky;top:0;z-index:5;background:var(--seaD);color:#fff;padding:10px max(4vw,14px) 10px}
+header{position:sticky;top:0;z-index:5;background:var(--hd,var(--seaD));color:#fff;padding:10px max(4vw,14px) 10px}
 .brand{display:flex;align-items:center;gap:10px;justify-content:space-between}
 .brand b{font-size:1.05rem;letter-spacing:.01em}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
@@ -48,17 +48,17 @@ main{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px)}
 .grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:860px){.grid.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-.ticket{position:relative;background:light-dark(#0b4f5c,#0f5a64);color:#fff;border-radius:20px;padding:20px 20px 16px;overflow:hidden}
+.ticket{position:relative;background:var(--tk,light-dark(#0b4f5c,#0f5a64));color:#fff;border-radius:20px;padding:20px 20px 16px;overflow:hidden}
 .ticket .big{font-size:clamp(2.4rem,9vw,3.6rem);font-weight:800;line-height:1;margin:.15em 0}
 .ticket .stub{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:2px dashed rgba(255,255,255,.35);font-size:.92rem}
 .ticket .stub b{display:block;font-size:1.15rem}
 .ticket .plane{position:absolute;right:-10px;top:-10px;width:150px;opacity:.18}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .spread{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.btn{border:0;border-radius:12px;padding:11px 16px;min-height:44px;font-weight:700;background:var(--sea);color:#fff}
+.btn{border:0;border-radius:12px;padding:11px 16px;min-height:44px;font-weight:700;background:var(--tk,var(--sea));color:#fff}
 .btn.alt{background:transparent;color:var(--sea);border:1.5px solid var(--sea)}
 .btn.ghost{background:transparent;color:var(--mut);border:1px solid var(--line)}
-.btn.coral{background:var(--coral)}
+.btn.coral{background:var(--coral);color:light-dark(#fff,#141414)}
 .btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);border-radius:99px}
 .rec{border-left:5px solid var(--sea);padding:12px 14px;border-radius:12px;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -97,6 +97,13 @@ td.n{text-align:right;white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .8s ease}}
 @media(max-width:600px){table{font-size:.85rem}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:.8rem}.stack td:empty{display:none}}
 .hide{display:none!important}
+html[data-bg=soft] body{background:color-mix(in srgb,var(--sea) 7%,var(--bg))}
+html[data-bg=dots] body{background-color:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--sea) 22%,transparent) 1px,transparent 1.4px);background-size:18px 18px}
+html[data-bg=plain] body{background:var(--card)}
+html[data-density=compact] .card,html[data-density=compact] .rec{padding:11px}html[data-density=compact] .grid,html[data-density=compact] .list{gap:9px}html[data-density=compact] .ticket{padding:16px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.sw{border:2px solid var(--line);border-radius:14px;padding:8px;min-height:64px;background:var(--card);text-align:left;font-weight:700}.sw[aria-pressed=true]{border-color:var(--ink)}.sw i{display:flex;height:18px;border-radius:8px;overflow:hidden;margin-bottom:6px}.sw i b{flex:1}
+.tabrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.tabrow span{flex:1;font-weight:600}.tabrow .btn{min-height:38px;padding:6px 10px}
+.errcard{border:2px solid var(--bad)}
 .toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--seaD);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 @media(prefers-reduced-motion:no-preference){.toast{animation:pop .35s ease}@keyframes pop{from{transform:translate(-50%,20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}}
 </style>
@@ -122,8 +129,18 @@ td.n{text-align:right;white-space:nowrap}
 {
 /* ================= DATA (verified Dec 2, 2026; refreshed weekly via config/feed) ================= */
 const AS_OF='2026-12-02';
-const APP_VERSION='2026.12.02-5';
-const WHATSNEW=['Game mode: badges, levels, streaks and a family leaderboard','Idea board with "Surprise me" — see who in the family is interested','Tips and trip plans adapt to kids, pets and mobility needs','2-minute check-in, and reminders that skip ones you already added','Bill payer option: your partner can handle the credit questions','Cleaner home screen: one focus task, skip buttons in setup, dark-mode fixes','Better together: see how pooling, transfers and referrals unlock more trips','Family quests and team level','Points-or-cash calculator, transfer partners, and a plain-English glossary','Quick 1-minute setup option'];
+/* Look & feel presets (light, dark): sea=primary, seaD=header, coral=accent, tk=hero ticket */
+const PALETTES={ocean:['Ocean',{sea:['#0b4f5c','#5cc2c9'],seaD:['#073640','#0a2a30'],coral:['#e8562a','#ff7a52'],tk:['#0b4f5c','#0f5a64']}],
+sunset:['Sunset',{sea:['#8a2d5c','#e48ab6'],seaD:['#4a1631','#2a0f1f'],coral:['#e86a1f','#ff9a4d'],tk:['#8a2d5c','#6b2347']}],
+desert:['Desert',{sea:['#8a5a12','#e6b45e'],seaD:['#4d3208','#2b1d06'],coral:['#c2410c','#fb923c'],tk:['#8a5a12','#6e4810']}],
+forest:['Forest',{sea:['#1f5f3a','#6fcf97'],seaD:['#123822','#0c2416'],coral:['#d9480f','#ff8a4c'],tk:['#1f5f3a','#1a5232']}],
+berry:['Berry',{sea:['#4b3aa8','#a99cf2'],seaD:['#2a1f66','#1a1440'],coral:['#d6336c','#ff7aa8'],tk:['#4b3aa8','#3d2f8c']}],
+slate:['Slate',{sea:['#334155','#94a3b8'],seaD:['#1e293b','#0f172a'],coral:['#ea580c','#fb923c'],tk:['#334155','#1e293b']}],
+contrast:['High contrast',{sea:['#000000','#ffffff'],seaD:['#000000','#000000'],coral:['#b00020','#ffd400'],tk:['#000000','#111111']}]};
+const TABDEFS=[['today','Today'],['wallet','Wallet'],['trips','Trips'],['learn','News'],['health','Health']];
+const LOOK0={pal:'ocean',mode:'auto',bg:'default',text:'auto',density:'comfy',tabs:['today','wallet','trips','learn','health'],hidden:[]};
+const APP_VERSION='2026.12.02-6';
+const WHATSNEW=['Game mode: badges, levels, streaks and a family leaderboard','Idea board with "Surprise me" — see who in the family is interested','Tips and trip plans adapt to kids, pets and mobility needs','2-minute check-in, and reminders that skip ones you already added','Bill payer option: your partner can handle the credit questions','Cleaner home screen: one focus task, skip buttons in setup, dark-mode fixes','Better together: see how pooling, transfers and referrals unlock more trips','Family quests and team level','Points-or-cash calculator, transfer partners, and a plain-English glossary','Quick 1-minute setup option','Look & feel: pick colors, light/dark, background, text size and reorder or hide tabs (Settings)'];
 const CUR={UR:{n:'Chase Ultimate Rewards',c:2.05},MR:{n:'Amex Membership Rewards',c:2.0},C1:{n:'Capital One Miles',c:1.85},TY:{n:'Citi ThankYou',c:1.9},WF:{n:'Wells Fargo Rewards',c:1.75},BILT:{n:'Bilt Points',c:2.2},CASH:{n:'Cash back',c:1.0},
 UA:{n:'United MileagePlus',c:1.2},AA:{n:'American AAdvantage',c:1.45},DL:{n:'Delta SkyMiles',c:1.2},WN:{n:'Southwest Rapid Rewards',c:1.25},B6:{n:'JetBlue TrueBlue',c:1.35},AS:{n:'Alaska/Hawaiian Atmos',c:1.6},AC:{n:'Air Canada Aeroplan',c:1.4},AVIOS:{n:'British Airways Avios',c:1.35},FB:{n:'Air France-KLM Flying Blue',c:1.45},VS:{n:'Virgin Atlantic',c:1.5},AMTK:{n:'Amtrak Guest Rewards',c:2.5},
 HH:{n:'Hilton Honors',c:0.4},MAR:{n:'Marriott Bonvoy',c:0.7},HY:{n:'World of Hyatt',c:1.65},IHG:{n:'IHG One Rewards',c:0.55},WYN:{n:'Wyndham Rewards',c:0.55},CH:{n:'Choice Privileges',c:0.8},ACC:{n:'Accor ALL',c:2.2}};
@@ -244,7 +261,8 @@ const REFNOTE={Amex:'Any Amex cardholder can refer — the friend can pick a dif
    PRIVACY MODEL: every profile lives only on the phone where it was created (localStorage).
    Family members see each other ONLY through a "family card" the person chooses to share by link.
    Credit answers, spending, fee dates, notes and coach chats are never included in a family card. */
-const S={people:{},feed:FEED0,sel:'fam',tab:'today',sample:null,db:null,chat:[]};
+const SCHEMA=3;
+const S={errs:[],people:{},feed:FEED0,sel:'fam',tab:'today',sample:null,db:null,chat:[]};
 const LS='fph.v2';
 const uid=()=>Math.random().toString(36).slice(2,10);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -253,9 +271,11 @@ const $=s=>document.querySelector(s);
 const money=v=>'$'+Math.round(v).toLocaleString();
 const daysTo=d=>{if(!d)return Infinity;const t=new Date(d+'T12:00:00');return isNaN(t)?Infinity:Math.round((t-new Date())/864e5)};
 const isAndroid=/Android/i.test(navigator.userAgent);
-function loadLocal(){try{let j=JSON.parse(localStorage.getItem(LS)||'null');if(!j){const old=JSON.parse(localStorage.getItem('fph.v1')||'{}');j={people:old.people||{}};Object.values(j.people).forEach(p=>{if(p&&!p.shared)p.local=true})}
-  if(j.people&&typeof j.people==='object')S.people=j.people;if(j.sel)S.sel=j.sel}catch(e){}}
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({people:S.people,sel:S.sel}))}catch(e){}}
+function loadLocal(){try{let j=JSON.parse(localStorage.getItem(LS)||'null');if(j)j=migrate(j);if(!j){const old=JSON.parse(localStorage.getItem('fph.v1')||'{}');j={people:old.people||{}};Object.values(j.people).forEach(p=>{if(p&&!p.shared)p.local=true})}
+  if(j.people&&typeof j.people==='object'&&!Array.isArray(j.people)){const clean={};Object.entries(j.people).forEach(([k,p])=>{if(p&&typeof p==='object'&&typeof p.id==='string'&&/^[a-z0-9_-]{1,40}$/i.test(p.id)){try{clean[p.id]=norm(p)}catch(e){reportErr(e)}}});S.people=clean}if(j.sel)S.sel=j.sel}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({schema:SCHEMA,people:S.people,sel:S.sel,savedAt:Date.now()}))}catch(e){S._saveFail=true;if(!S._warned){S._warned=1;setTimeout(()=>sheet(`<h2>Couldn't save</h2><p>Your phone's browser storage is full or blocked (private browsing can do this). Tap <b>Copy backup</b> in Settings to keep your data safe.</p><button class="btn" data-close>OK</button>`),50)}}}
+function reportErr(e){try{S.errs.push(String(e&&e.message||e).slice(0,200));S.errs=S.errs.slice(-10);console.warn('[FPH]',e)}catch(x){}}
+function migrate(j){/* keeps a one-time copy before changing data shape */const v=num(j.schema)||2;if(v<SCHEMA){try{localStorage.setItem(LS+'.bak',JSON.stringify(j))}catch(e){}Object.values(j.people||{}).forEach(p=>{if(p&&typeof p==='object'){if(!p.shared&&p.local===undefined)p.local=true}});j.schema=SCHEMA}return j}
 async function savePerson(p){MEMO.clear();p.updated=Date.now();S.people[p.id]=p;saveLocal()}
 async function removePerson(id){delete S.people[id];saveLocal()}
 function norm(p){p=Object.assign({game:{on:false,xp:0,badges:[]},ideas:[],kids:{},pet:'none',access:'none',remAdded:[],cards:[],bal:[],goals:[],trips:[],certs:[],air:[],hot:[],dreams:[],ints:[],spend:{},credit:{},work:{},fb:{},log:[],hist:[],stats:{},mode:'coach',share:{bal:true,goals:true,trips:true}},p);
@@ -385,9 +405,28 @@ function recs0(p){const R=[];const add=(id,pri,cat,title,doit,why,steps,link)=>R
     .map(r=>Object.assign(r,{w:r.pri*Math.max(.3,1-.25*(w[r.cat]||0))})).sort((a,b)=>b.w-a.w)}
 
 /* ================= RENDER ================= */
-function setTheme(){const p=cur();document.documentElement.classList.toggle('lg',!!(p&&p.large))}
+function getLook(){try{const l=JSON.parse(localStorage.getItem('fph.look')||'null');if(l&&typeof l==='object'){const o=Object.assign({},LOOK0,l);if(!PALETTES[o.pal])o.pal='ocean';const ok=TABDEFS.map(t=>t[0]);o.tabs=(Array.isArray(o.tabs)?o.tabs:[]).filter(t=>ok.includes(t));ok.forEach(t=>{if(!o.tabs.includes(t))o.tabs.push(t)});o.hidden=(Array.isArray(o.hidden)?o.hidden:[]).filter(t=>ok.includes(t)&&t!=='today');return o}}catch(e){}return JSON.parse(JSON.stringify(LOOK0))}
+function saveLook(l){try{localStorage.setItem('fph.look',JSON.stringify(l))}catch(e){}}
+function setTheme(){const p=cur();const L=getLook();const r=document.documentElement;
+  const txt=L.text==='auto'?(p&&p.large?'lg':''):L.text;r.classList.toggle('lg',txt==='lg');r.classList.toggle('xl',txt==='xl');
+  if(L.mode==='auto')r.removeAttribute('data-theme');else r.dataset.theme=L.mode;r.dataset.bg=L.bg;r.dataset.density=L.density;
+  const P=PALETTES[L.pal][1];Object.entries(P).forEach(([k,[a,b]])=>r.style.setProperty('--'+(k==='seaD'?'hd':k),`light-dark(${a},${b})`));r.style.setProperty('--seaD',`light-dark(${P.seaD[0]},${P.seaD[1]})`);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=P.seaD[0];
+  const nav=$('#tabs');if(nav){const vis=L.tabs.filter(t=>!L.hidden.includes(t));vis.forEach(t=>{const bt=nav.querySelector(`[data-t="${t}"]`);if(bt){bt.classList.remove('hide');nav.appendChild(bt)}});L.hidden.forEach(t=>{const bt=nav.querySelector(`[data-t="${t}"]`);if(bt)bt.classList.add('hide')});nav.style.gridTemplateColumns=`repeat(${vis.length},minmax(0,1fr))`;
+    if(L.hidden.includes(S.tab))S.tab='today'}}
+function lookSheet(){const L=getLook();const sw=Object.entries(PALETTES).map(([k,[n,P]])=>`<button type="button" class="sw" data-look="pal" data-v="${k}" aria-pressed="${L.pal===k}"><i><b style="background:${P.sea[0]}"></b><b style="background:${P.seaD[0]}"></b><b style="background:${P.coral[0]}"></b></i>${esc(n)}</button>`).join('');
+  const lk=(key,opts)=>`<div class="opts">${opts.map(([v,l])=>`<button type="button" class="opt" data-look="${key}" data-v="${v}" aria-pressed="${L[key]===v}">${esc(l)}</button>`).join('')}</div>`;
+  const tabs=L.tabs.map((t,i)=>{const n=TABDEFS.find(x=>x[0]===t)[1];const hid=L.hidden.includes(t);return`<div class="tabrow"><span>${esc(n)}${hid?' <small class="mut">(hidden)</small>':''}</span><button class="btn ghost" data-tabmv="${t}" data-d="-1" ${i===0?'disabled':''} aria-label="Move ${esc(n)} left">↑</button><button class="btn ghost" data-tabmv="${t}" data-d="1" ${i===L.tabs.length-1?'disabled':''} aria-label="Move ${esc(n)} right">↓</button>${t==='today'?'':`<button class="btn ${hid?'alt':'ghost'}" data-tabhide="${t}">${hid?'Show':'Hide'}</button>`}</div>`}).join('');
+  sheet(`<h2>Look & feel</h2><p class="mut">Saved on this phone. Change anytime.</p><h3>Colors</h3><div class="swatches">${sw}</div>
+<h3 style="margin-top:14px">Light or dark</h3>${lk('mode',[['auto','Match my phone'],['light','Light'],['dark','Dark']])}
+<h3 style="margin-top:14px">Background</h3>${lk('bg',[['default','Warm'],['plain','Plain'],['soft','Tinted'],['dots','Dots']])}
+<h3 style="margin-top:14px">Text size</h3>${lk('text',[['auto','From my profile'],['','Regular'],['lg','Large'],['xl','Extra large']])}
+<h3 style="margin-top:14px">Spacing</h3>${lk('density',[['comfy','Comfortable'],['compact','Compact']])}
+<h3 style="margin-top:14px">Tabs (order & which to show)</h3>${tabs}
+<div class="row" style="margin-top:14px"><button class="btn ghost" data-act="lookreset">Reset to default</button><button class="btn coral" data-close>Done</button></div>`)}
 function chips(){const ps=people();$('#chips').innerHTML=(ps.length>1||ps.length===0?`<button class="chip" role="tab" data-sel="fam" aria-pressed="${S.sel==='fam'}">Family</button>`:'')+ps.map(p=>`<button class="chip" role="tab" data-sel="${esc(p.id)}" aria-pressed="${S.sel===p.id}"><span class="av" style="background:hsl(${[...p.id].reduce((h,c)=>h+c.charCodeAt(0),0)*47%360} 55% 45%)">${esc((p.name||'?').slice(0,1).toUpperCase())}</span>${esc(p.name||'Someone')}${p.shared?' <small>·shared</small>':''}</button>`).join('')+`<button class="chip add" data-act="intake">+ Add person</button>`}
-function render(){MEMO.clear();if(S.sel!=='fam'&&!S.people[S.sel])S.sel='fam';if(S.sel==='fam'&&people().length===1)S.sel=people()[0].id;setTheme();chips();
+function render(){try{render0()}catch(err){reportErr(err);try{$('#view').innerHTML=`<div class="card errcard"><h2>Something went wrong on this screen</h2><p>Your data is safe on this phone. Try another tab, or tap Repair.</p><div class="row"><button class="btn coral" data-act="repair">Repair</button><button class="btn alt" data-act="copy">Copy backup</button></div><p class="mut" id="copyMsg"></p></div>`}catch(e2){}}}
+function render0(){MEMO.clear();if(S.sel!=='fam'&&!S.people[S.sel])S.sel='fam';if(S.sel==='fam'&&people().length===1)S.sel=people()[0].id;setTheme();chips();
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===S.tab?'page':'false'));
   const v=$('#view');const ps=people();
   if(!ps.length){v.innerHTML=welcome();return}
@@ -408,7 +447,7 @@ function viewToday(){const p=cur();if(!p)return viewFamily();
   const tip=adaptTip(p);
   if(false)return`<div class="ticket"><div>Hi ${esc(p.name)} 👋</div><div class="big">${money(val)}</div><div>in travel value, managed for you.</div><div class="stub"><div><b>${ng?Math.round(ng.pct)+'%':'—'}</b>${ng?esc(ng.t.n):'no trip goal yet'}</div></div></div><div class="card" style="margin-top:14px"><h2>Which card to use</h2>${cheat(p)}</div>`;
   return`<div class="grid two"><div class="list">
-<div class="ticket"><svg class="plane" viewBox="0 0 24 24" fill="#fff"><path d="M2 16l20-8-6 12-3-5-5-2z"/></svg><div>${esc(p.name)}, your points are worth about <small style="opacity:.8">(estimated travel value, not cash)</small></div><div class="big">${val?money(val):'—'}</div><div>${!val?'Import your points to see what they\'re worth':val>=400?`≈ ${Math.floor(val/400).toLocaleString()} domestic round-trip flight${Math.floor(val/400)>1?'s':''}`:'Add balances to see your trip value'}</div>${!val?'<button class="btn" style="background:#fff;color:var(--seaD);margin-top:10px" data-act="easyimport">Import points</button>':''}
+<div class="ticket"><svg class="plane" viewBox="0 0 24 24" fill="#fff"><path d="M2 16l20-8-6 12-3-5-5-2z"/></svg><div>${esc(p.name)}, your points are worth about <small style="opacity:.8">(estimated travel value, not cash)</small></div><div class="big">${val?money(val):'—'}</div><div>${!val?'Import your points to see what they\'re worth':val>=400?`≈ ${Math.floor(val/400).toLocaleString()} domestic round-trip flight${Math.floor(val/400)>1?'s':''}`:`About ${Math.round(val/400*100)}% of a domestic round-trip`}</div>${!val?'<button class="btn" style="background:#fff;color:var(--seaD);margin-top:10px" data-act="easyimport">Import points</button>':''}
 <div class="stub"><div><b>${spendTotal(p)?money(earn):'—'}</b>${spendTotal(p)?'earned / yr now':'add spending to estimate'}</div><div><b>${!spendTotal(p)?'—':!eligible(p)?'Paused':opt>0?'+'+money(opt):'Maxed'}</b>${!eligible(p)?'new cards':'possible / yr'}</div><div><b>${sc}</b>health score</div></div></div>
 ${ng?`<div class="card"><div class="spread"><h3>${esc(ng.t.n)}</h3><b>${Math.round(ng.pct)}%</b></div><div class="bar"><i style="width:${ng.pct}%"></i></div><p class="mut">${ng.months===0?'You have enough — time to book!':ng.months===Infinity?'Add spending to estimate pace.':`About ${ng.months} month${ng.months>1?'s':''} to go at your current pace ${ng.onTrack?'— on track ✓':'— behind your date'}.`}</p></div>`:''}
 ${gameCard(p)}${tip}
@@ -629,7 +668,7 @@ function cardsForm(){const p=cur();sheet(`<h2>Your cards</h2><p class="mut">Add 
 function creditForm(){const p=cur();D=norm(JSON.parse(JSON.stringify(p)));const cr=D.credit;sheet(`<h2>Credit check-in</h2><form id="creditForm"><label>Pay in full monthly?</label>${optBtns([['yes','Always'],['usually','Usually'],['no','Not right now']],cr.payFull,'credit.payFull')}<label for="c-u">Total balances as % of limits (approx.)</label><input id="c-u" inputmode="numeric" value="${esc(cr.util??'')}"><label for="c-o">New cards opened in last 24 months</label><input id="c-o" inputmode="numeric" value="${esc(num(cr.opened24))}"><label for="c-age">Age (optional — unlocks senior perks)</label><input id="c-age" inputmode="numeric" value="${esc(D.age||'')}"><label>Credit frozen at all 3 bureaus?</label>${optBtns([['1','Yes'],['0','No']],cr.freeze?'1':'0','credit.freeze')}<label>Loan planned in 12 months?</label>${optBtns([['1','Yes'],['0','No']],cr.loan?'1':'0','credit.loan')}<div class="spread" style="margin-top:16px"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn coral" type="submit">Save</button></div></form>`)}
 function logForm(){sheet(`<h2>Log a redemption</h2><p class="mut">This is how the hub measures real savings.</p><form id="logForm"><label for="l-n">What did you book?</label><input id="l-n" placeholder="e.g. Hawaii flights for 2"><label for="l-p">Points used</label><input id="l-p" inputmode="numeric"><label for="l-c">Cash price you avoided ($)</label><input id="l-c" inputmode="numeric"><div class="spread" style="margin-top:16px"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn coral" type="submit">Save</button></div></form>`)}
 function settings(){const p=cur();sheet(`<h2>Settings</h2>${p?`<p><b>${esc(p.name)}</b></p><div class="row"><button class="btn alt" data-act="reintake">Redo setup answers</button><button class="btn alt" data-act="credit">Credit check-in</button></div><label>Help style</label>${optBtns([['coach','Coach me'],['auto','Just tell me'],['takeover','Handle it for me']],p.mode,'setmode')}<label>Game mode</label>${optBtns([['1','On'],['0','Off']],p.game&&p.game.on?'1':'0','setgame')}<p><button class="btn ghost" data-act="delperson" style="margin-top:10px">Remove ${esc(p.name)}</button></p>`:''}
-${p&&!p.shared?`<h3 style="margin-top:16px">What my family card shares</h3><p class="mut">Always: name, home airport, airlines/hotels, card names (for referrals). Never: credit answers, spending, fee dates, notes.</p>${optBtns([['bal','Point balances'],['goals','Family goals'],['trips','Trips']],Object.keys(p.share).filter(k=>p.share[k]!==false).concat(['bal','goals','trips'].filter(k=>p.share[k]===undefined)),'share',1)}`:''}<h3 style="margin-top:16px">Where data lives</h3><p class="mut">Everything is saved on this phone only. Back it up below if you switch phones.</p>
+${p&&!p.shared?`<h3 style="margin-top:16px">What my family card shares</h3><p class="mut">Always: name, home airport, airlines/hotels, card names (for referrals). Never: credit answers, spending, fee dates, notes.</p>${optBtns([['bal','Point balances'],['goals','Family goals'],['trips','Trips']],Object.keys(p.share).filter(k=>p.share[k]!==false).concat(['bal','goals','trips'].filter(k=>p.share[k]===undefined)),'share',1)}`:''}<h3 style="margin-top:16px">Look & feel</h3><button class="btn alt" data-act="look">Colors, background, text size & tabs</button><h3 style="margin-top:16px">Where data lives</h3><p class="mut">Everything is saved on this phone only. Back it up below if you switch phones.</p>
 <h3>Backup</h3><div class="row"><button class="btn alt" data-act="copy">Copy backup</button><button class="btn alt" data-act="import">Restore from backup</button></div><p class="mut" id="copyMsg"></p>
 <h3>Privacy</h3><p class="mut">The hub stores names, card names, balances and preferences — never card numbers, logins or passwords. Everyone with access to the family hub can see these.</p><button class="btn ghost" data-close style="margin-top:8px">Close</button>`)}
 function planForm(){const p=cur();sheet(`<h2>Plan a trip</h2><form id="planForm"><label for="t-d">Where?</label><input id="t-d" placeholder="e.g. Kyoto, Yellowstone, Chicago"><div class="row"><div style="flex:1"><label for="t-s">Start</label><input id="t-s" type="date"></div><div style="flex:1"><label for="t-n">Nights</label><input id="t-n" inputmode="numeric" value="5"></div></div><label for="t-w">Who's going?</label><input id="t-w" value="2 adults"><label>Purpose</label>${optBtns([['leisure','Leisure'],['work','Work trip'],['both','Work + extend for fun']],'leisure','tp')}<label for="t-x">Anything else? (pace, mobility, food, budget)</label><textarea id="t-x"></textarea><div class="spread" style="margin-top:16px"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn coral" type="submit">Draft my plan</button></div></form><div id="planOut"></div>`);D={tp:'leisure'}}
@@ -653,6 +692,9 @@ async function planTrip(f){const p=cur();const outEl=$('#planOut');const brief={
 /* ================= EVENTS ================= */
 document.addEventListener('click',async e=>{const ln=e.target.closest('a[data-addall],a[data-addone]');if(ln&&S.people[S.sel]){const p=norm(S.people[S.sel]);const keys=ln.dataset.addall?reminders(p).map(remKey):[ln.dataset.addone];p.remAdded=[...new Set(p.remAdded.concat(keys))];savePerson(p);if(ln.dataset.addone)setTimeout(()=>{const row=ln.closest('.card');if(row)row.style.opacity=.45},50);return}
   const b=e.target.closest('button,[data-sel]');if(!b)return;
+  if(b.dataset.look){const L=getLook();L[b.dataset.look]=b.dataset.v;saveLook(L);setTheme();lookSheet();return}
+  if(b.dataset.tabmv){const L=getLook();const i=L.tabs.indexOf(b.dataset.tabmv),j=i+Number(b.dataset.d);if(i>=0&&j>=0&&j<L.tabs.length){[L.tabs[i],L.tabs[j]]=[L.tabs[j],L.tabs[i]];saveLook(L);setTheme();lookSheet()}return}
+  if(b.dataset.tabhide){const L=getLook();const t=b.dataset.tabhide;L.hidden=L.hidden.includes(t)?L.hidden.filter(x=>x!==t):L.hidden.concat([t]);saveLook(L);setTheme();render();lookSheet();return}
   if(b.matches('[data-close]')||b.matches('[data-step="-1"]')&&step===0){closeSheet();return}
   if(b.dataset.step==='-1'){readStep();step--;drawStep();return}
   if(b.dataset.step==='skip'){readStep();if(!lastStep()){step++;drawStep()}else finishIntake();return}
@@ -680,6 +722,9 @@ document.addEventListener('click',async e=>{const ln=e.target.closest('a[data-ad
   if(b.dataset.delgoal!==undefined){const p=norm(S.people[S.sel]);p.goals.splice(Number(b.dataset.delgoal),1);await savePerson(p);render();return}
   const a=b.dataset.act;if(!a)return;
   if(a==='remind'){remindSheet();return}
+  if(a==='repair'){const fixed={};Object.values(S.people).forEach(p=>{try{const n=norm(JSON.parse(JSON.stringify(p)));recs(n);score(n);fixed[n.id]=n}catch(e){reportErr(e)}});S.people=fixed;S.sel='fam';S.tab='today';saveLocal();render();return}
+  if(a==='look'){lookSheet();return}
+  if(a==='lookreset'){saveLook(JSON.parse(JSON.stringify(LOOK0)));setTheme();render();lookSheet();return}
   if(a==='remreset'){const p=norm(S.people[S.sel]);p.remAdded=[];await savePerson(p);remindSheet();return}
   if(a==='checkin'){checkinSheet();return}
   if(a==='checkdone'){const p=norm(S.people[S.sel]);const wk=Math.floor(Date.now()/(7*864e5));const g=p.game;if(g.lastWk!==wk){g.streak=g.lastWk===wk-1?(g.streak||0)+1:1;g.lastWk=wk;award(p,15,g.streak>=4?'streak4':null)}await savePerson(p);closeSheet();render();return}
@@ -736,6 +781,7 @@ function readHash(){const h=location.hash.slice(1);
     catch(e){history.replaceState(null,'',appBase());sheet(`<h2>That link didn't work</h2><p>Ask them to tap "Share my family card" again and resend it.</p><button class="btn" data-close>OK</button>`)}return true}
   if(TABS.includes(h)&&h!==S.tab){S.tab=h;return false}return false}
 window.addEventListener('hashchange',()=>{if(!readHash())render()});
+window.addEventListener('error',e=>reportErr(e.error||e.message));window.addEventListener('unhandledrejection',e=>reportErr(e.reason));
 loadLocal();const joined=readHash();if(!joined)render();
 try{const seen=localStorage.getItem('fph.ver');if(seen&&seen!==APP_VERSION&&people().length&&!joined)sheet(`<h2>What's new</h2><ul>${WHATSNEW.map(w=>`<li>${esc(w)}</li>`).join('')}</ul><button class="btn coral" data-close>Got it</button>`);localStorage.setItem('fph.ver',APP_VERSION)}catch(e){}
 fetch('feed.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(applyFeed(v)&&!$('#sheet').classList.contains('on'))render()}).catch(()=>{});
