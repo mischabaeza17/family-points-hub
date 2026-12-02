@@ -773,6 +773,7 @@ function afterRender(){toast(); // weekly score snapshot (one write per week, on
 /* ================= BOOT ================= */
 function applyFeed(v){if(!(v&&v.updated&&Array.isArray(v.deals)&&Array.isArray(v.news)&&v.updated>=S.feed.updated))return false;S.feed=v;
   if(v.vals&&typeof v.vals==='object')Object.entries(v.vals).forEach(([k,c])=>{if(CUR[k]&&typeof c==='number'&&c>0&&c<5)CUR[k].c=c});
+  if(v.partners&&typeof v.partners==='object')Object.entries(v.partners).forEach(([b,list])=>{if(XFER[b]&&Array.isArray(list))XFER[b]=list.filter(x=>typeof x==='string'&&CUR[x])});
   if(v.fees&&typeof v.fees==='object')Object.entries(v.fees).forEach(([id,f])=>{const c=card(id);if(c&&typeof f==='number'&&f>=0&&f<2000)c.fee=f});return true}
 const TABS=['today','wallet','trips','learn','health'];
 function readHash(){const h=location.hash.slice(1);
