@@ -1,0 +1,120 @@
+{
+ "updated": "2026-12-02",
+ "deals": [
+  {
+   "f": "UR",
+   "t": "IHG",
+   "b": 80,
+   "e": "2026-12-03"
+  },
+  {
+   "f": "UR",
+   "t": "WYN",
+   "b": 30,
+   "e": "2026-12-03"
+  },
+  {
+   "f": "MR",
+   "t": "MAR",
+   "b": 35,
+   "e": "2026-12-10"
+  },
+  {
+   "f": "C1",
+   "t": "Qatar Avios",
+   "b": 15,
+   "e": "2026-12-14"
+  },
+  {
+   "f": "MR",
+   "t": "Avianca LifeMiles",
+   "b": 10,
+   "e": "2026-12-16"
+  },
+  {
+   "f": "UR",
+   "t": "VS",
+   "b": 40,
+   "e": "2026-12-30"
+  },
+  {
+   "f": "UR",
+   "t": "AC",
+   "b": 10,
+   "e": "2026-12-31",
+   "note": "Only with select Chase cards, 50k+ transfer"
+  }
+ ],
+ "news": [
+  {
+   "d": "2026-12-02",
+   "k": "rule",
+   "t": "Southwest Companion Pass gets much harder Jan 1, 2027",
+   "b": "The pass moves into a new Platinum tier (140k tier points/yr) and card welcome bonuses stop counting. Passes earned in 2026 stay valid through Dec 31, 2027.",
+   "tags": [
+    "air:WN"
+   ]
+  },
+  {
+   "d": "2026-11-23",
+   "k": "deal",
+   "t": "Amex → Marriott +35% through Dec 10; Chase → Virgin Atlantic +40% through Dec 30",
+   "b": "Only transfer when you have a specific booking in mind — transfers are one-way.",
+   "tags": [
+    "cur:MR",
+    "cur:UR"
+   ]
+  },
+  {
+   "d": "2026-10-15",
+   "k": "rule",
+   "t": "Hyatt points can now be shared online",
+   "b": "One transfer per month, six a year, up to 525,000 points a year — no paper form.",
+   "tags": [
+    "hot:HY"
+   ]
+  },
+  {
+   "d": "2026-11-15",
+   "k": "rule",
+   "t": "American–Hyatt partnership ends",
+   "b": "Earning Hyatt points/benefits through the AA partnership ends Dec 31, 2026.",
+   "tags": [
+    "air:AA",
+    "hot:HY"
+   ]
+  },
+  {
+   "d": "2026-02-01",
+   "k": "fee",
+   "t": "Venture X lounge guests now cost money",
+   "b": "Since Feb 1, 2026: $45 per adult / $25 per child at Capital One Lounges, $35 at Priority Pass; authorized users pay $125/yr for lounge access.",
+   "tags": [
+    "card:vx"
+   ]
+  },
+  {
+   "d": "2026-06-01",
+   "k": "fee",
+   "t": "Premium card fees: Sapphire Reserve $795, Amex Platinum $895, Venture X $395",
+   "b": "Sapphire Preferred stays $95 and its hotel credit doubled to $100 in June 2026.",
+   "tags": []
+  },
+  {
+   "d": "2026-01-01",
+   "k": "free",
+   "t": "National parks: Senior lifetime pass still $80 (62+)",
+   "b": "US resident annual pass $80; nonresidents pay $250 or $100 extra at 11 big parks. Fee-free days are now for US residents only.",
+   "tags": []
+  },
+  {
+   "d": "2026-01-01",
+   "k": "free",
+   "t": "Bank of America cardholders: free museums the 1st full weekend each month",
+   "b": "Museums on Us — one free general admission per cardholder with photo ID.",
+   "tags": [
+    "card:boa"
+   ]
+  }
+ ]
+}
