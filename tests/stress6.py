@@ -1,11 +1,14 @@
+async def _ctx(c,t):
+    await c.add_init_script(t); return c
 import asyncio, json
 from playwright.async_api import async_playwright
 URL='http://localhost:8765/index.html'
 async def main():
     errs=[]
     async with async_playwright() as pw:
+        TOUR="try{localStorage.setItem('fph.tour','1')}catch(e){}"
         b=await pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-        pg=await (await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2)).new_page()
+        pg=await ((await _ctx(await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2),TOUR))).new_page()
         pg.on('pageerror',lambda e:errs.append('PAGEERR '+str(e))); pg.on('console',lambda m:errs.append('CONSOLE '+m.text) if m.type=='error' else None)
         await pg.goto(URL)
         # quick setup: name typed then toggle keeps name

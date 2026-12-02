@@ -1,11 +1,14 @@
+async def _ctx(c,t):
+    await c.add_init_script(t); return c
 import asyncio, json
 from playwright.async_api import async_playwright
 URL='http://localhost:8765/index.html'
 async def main():
     errs=[]
     async with async_playwright() as pw:
+        TOUR="try{localStorage.setItem('fph.tour','1')}catch(e){}"
         b=await pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-        ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2)
+        ctx=(await _ctx(await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2),TOUR))
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append('PAGEERR '+str(e))); pg.on('console',lambda m:errs.append('CONSOLE '+m.text) if m.type=='error' else None)
         await pg.goto(URL)
         await pg.evaluate("""()=>localStorage.setItem('fph.v2',JSON.stringify({people:{a1:{id:'a1',local:true,name:'Ana',cards:[{id:'csp'}],bal:[{p:'UA',amt:30000}],spend:{dining:300},credit:{payFull:'yes'},created:1}}}))""")

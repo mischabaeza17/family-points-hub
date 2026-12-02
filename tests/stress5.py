@@ -1,11 +1,14 @@
+async def _ctx(c,t):
+    await c.add_init_script(t); return c
 import asyncio, json, time
 from playwright.async_api import async_playwright
 URL='http://localhost:8765/index.html'
 async def main():
     errs=[]
     async with async_playwright() as pw:
+        TOUR="try{localStorage.setItem('fph.tour','1')}catch(e){}"
         b=await pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-        ctx=await b.new_context(viewport={'width':360,'height':740},device_scale_factor=2)
+        ctx=(await _ctx(await b.new_context(viewport={'width':360,'height':740},device_scale_factor=2),TOUR))
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append('PAGEERR '+str(e))); pg.on('console',lambda m:errs.append('CONSOLE '+m.text) if m.type=='error' else None)
         await pg.goto(URL)
         # skip-through intake with unicode long name

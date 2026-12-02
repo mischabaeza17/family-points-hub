@@ -1,11 +1,18 @@
+async def _ctx(c,t):
+    await c.add_init_script(t); return c
 import asyncio, json, sys
 from playwright.async_api import async_playwright
 URL='http://localhost:8765/index.html'
+async def savebal(pg):
+    await pg.click('#balForm button[type=submit]'); await pg.wait_for_timeout(100)
+    if await pg.locator('[data-act=balok]').count():
+        print('typo guard triggered'); await pg.click('[data-act=balok]'); await pg.wait_for_timeout(100)
 async def main():
     errs=[]
     async with async_playwright() as pw:
+        TOUR="try{localStorage.setItem('fph.tour','1')}catch(e){}"
         b=await pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-        ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2)
+        ctx=(await _ctx(await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2),TOUR))
         pg=await ctx.new_page()
         pg.on('pageerror',lambda e:errs.append('PAGEERR '+str(e)))
         pg.on('console',lambda m:errs.append('CONSOLE '+m.text) if m.type=='error' and 'fonts' not in m.text else None)
@@ -29,11 +36,11 @@ async def main():
         await pg.screenshot(path='/home/claude/tests/02_reveal.png',full_page=True)
         await pg.click('#sheet [data-act=bal]')
         await pg.select_option('#nb-p','WN'); await pg.fill('#nb-a','85,000'); await pg.fill('#nb-e','2026-12-20')
-        await pg.click('#balForm button[type=submit]')
+        await savebal(pg)
         # add more balance: huge number & bad input
         await pg.click('[data-t=trips]'); await pg.click('[data-act=bal]')
-        await pg.select_option('#nb-p','HH'); await pg.fill('#nb-a','999999999999'); await pg.click('#balForm button[type=submit]')
-        await pg.click('[data-act=bal]'); await pg.select_option('#nb-p','UR'); await pg.fill('#nb-a','abc-12'); await pg.click('#balForm button[type=submit]')
+        await pg.select_option('#nb-p','HH'); await pg.fill('#nb-a','999999999999'); await savebal(pg)
+        await pg.click('[data-act=bal]'); await pg.select_option('#nb-p','UR'); await pg.fill('#nb-a','abc-12'); await savebal(pg)
         await pg.click('[data-act=goal]'); await pg.fill('#g-q','2'); await pg.select_option('#g-t','hi'); await pg.click('#goalForm button[type=submit]')
         await pg.screenshot(path='/home/claude/tests/03_trips.png',full_page=True)
         await pg.click('[data-t=today]'); await pg.wait_for_timeout(200)
@@ -82,7 +89,7 @@ async def main():
         print('plan fallback:', 'Planning checklist' in await pg.inner_text('#planOut'))
         await pg.click('#sheet [data-close]')
         # T5 localStorage blocked
-        ctx2=await b.new_context(viewport={'width':1280,'height':900})
+        ctx2=(await _ctx(await b.new_context(viewport={'width':1280,'height':900}),TOUR))
         await ctx2.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})")
         pg2=await ctx2.new_page(); pg2.on('pageerror',lambda e:errs.append('PAGEERR2 '+str(e)))
         await pg2.goto(URL); await pg2.wait_for_timeout(300); await pg2.screenshot(path='/home/claude/tests/11_desktop_nostorage.png')

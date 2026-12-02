@@ -1,3 +1,5 @@
+async def _ctx(c,t):
+    await c.add_init_script(t); return c
 import asyncio, json, base64
 from playwright.async_api import async_playwright
 URL='http://localhost:8765/index.html'
@@ -20,9 +22,10 @@ async def setup(pg,name,house,mode,air,hot,cards,spend,payfull='yes',opened='0',
 async def main():
     errs=[]
     async with async_playwright() as pw:
+        TOUR="try{localStorage.setItem('fph.tour','1')}catch(e){}"
         b=await pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-        A=await (await b.new_context(viewport={'width':412,'height':900},user_agent=AND,device_scale_factor=2)).new_page()
-        I=await (await b.new_context(viewport={'width':390,'height':844},user_agent=IOS,device_scale_factor=2)).new_page()
+        A=await ((await _ctx(await b.new_context(viewport={'width':412,'height':900},user_agent=AND,device_scale_factor=2),TOUR))).new_page()
+        I=await ((await _ctx(await b.new_context(viewport={'width':390,'height':844},user_agent=IOS,device_scale_factor=2),TOUR))).new_page()
         for pg,t in((A,'A'),(I,'I')):
             pg.on('pageerror',lambda e,t=t:errs.append(t+' PAGEERR '+str(e)))
             pg.on('console',lambda m,t=t:errs.append(t+' CONSOLE '+m.text) if m.type=='error' else None)
