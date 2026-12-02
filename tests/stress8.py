@@ -10,7 +10,7 @@ async def main():
         await ctx.grant_permissions(['clipboard-read','clipboard-write'],origin='http://localhost:8765')
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append('PAGEERR '+str(e))); pg.on('console',lambda m:errs.append('CONSOLE '+m.text) if m.type=='error' else None)
         await pg.goto(URL); await pg.wait_for_timeout(700)
-        print('tour shown:', 'Welcome to Family Points Hub' in await pg.inner_text('#sheetIn'))
+        print('tour shown:', 'free trips hiding' in await pg.inner_text('#sheetIn'))
         await pg.screenshot(path='/home/claude/tests/80_tour.png')
         await pg.click('[data-act=tourdone]'); await pg.wait_for_timeout(200); print('tour -> setup:', await pg.locator('#stepForm').count()==1)
         await pg.fill('#i-name','Gina')
