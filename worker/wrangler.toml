@@ -15,4 +15,4 @@ crons = ["0 13 * * *"]
 # VAPID_PUBLIC is a plain var (not secret); VAPID_PRIVATE_D must be set as a
 # Secret in the dashboard (Settings → Variables → Encrypt), never committed here.
 [vars]
-VAPID_PUBLIC = "BCA3L0KXwSCmsjzNuB5n5T_bbl0ofcqDWaAtWDiCTgf0y0lf4L364t5mRS1gdUrSjl82XjUYwCx83Rf-0-XnEMc"
+VAPID_PUBLIC = "REPLACE_WITH_YOUR_VAPID_PUBLIC_KEY_AFTER_GENERATING_ONE"

@@ -70,7 +70,8 @@ async def main():
             const f = JSON.parse(JSON.stringify(window.__fph.S.feed));
             f.updated = new Date(Date.now()+86400000).toISOString().slice(0,10);
             f.pushEndpoint = 'https://fph-push.example.workers.dev';
-            f.pushPublicKey = 'BCA3L0KXwSCmsjzNuB5n5T_bbl0ofcqDWaAtWDiCTgf0y0lf4L364t5mRS1gdUrSjl82XjUYwCx83Rf-0-XnEMc';
+            // a disposable keypair generated solely for this test run — never the app's real VAPID key
+            f.pushPublicKey = 'BPljanI28nvTLroN17j7qcPpR5wId2qPFPlBC4enNbnN9PlxpX_Y7NzsaZnVcrxaQG0ri_lJz_fNjdW9tcMdfWQ';
             const ok = window.__fph.applyFeed(f);
             window.__fph.render();
             return ok;
