@@ -81,7 +81,7 @@ async def main():
         await I.click('#sheet [data-close]')
         # Wallet referral boosts on Rosa
         ro=await I.evaluate("Object.values(JSON.parse(localStorage.getItem('fph.v2')).people).find(p=>!p.shared).id")
-        await I.click(f'.chip[data-sel="{ro}"]'); await I.click('[data-t=wallet]'); await I.wait_for_timeout(200)
+        await I.click(f'.chip[data-sel="{ro}"]'); await I.click('[data-t=today]'); (await I.click('#view [data-level=full]') if await I.locator('#view [data-level=full]').count() else None); await I.click('[data-t=wallet]'); await I.wait_for_timeout(200)
         t=await I.inner_text('#view'); print('wallet referral text:', [l for l in t.split('\n') if 'referral link' in l][:1])
         await I.screenshot(path='/home/claude/tests/25_wallet_ref.png',full_page=True)
         await I.click('[data-t=health]'); await I.screenshot(path='/home/claude/tests/26_health_privacy.png',full_page=True)

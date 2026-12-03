@@ -1,5 +1,13 @@
-const C='fph-v3';
+const C='fph-v4',SH='fph-share';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','app.js','manifest.json','icon-192.png']).catch(()=>{})))});
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==SH).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+/* Android share sheet: screenshots, statement PDFs or a family link shared into the installed app */
+async function takeShare(req){const fd=await req.formData();const c=await caches.open(SH);for(const k of await c.keys())await c.delete(k);
+  const files=fd.getAll('files').filter(f=>f&&f.size&&f.size<25e6).slice(0,10);let i=0;
+  for(const f of files)await c.put(new Request('shared/'+(i++)),new Response(f,{headers:{'content-type':f.type||'application/octet-stream','x-name':encodeURIComponent(f.name||'shared')}}));
+  const text=[fd.get('title'),fd.get('text'),fd.get('url')].filter(Boolean).join(' ').slice(0,40000);if(text)await c.put(new Request('shared/text'),new Response(text));
+  return Response.redirect(new URL('./#shared',self.registration.scope).href,303)}
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
+  if(e.request.method==='POST'&&u.origin===location.origin&&u.pathname.endsWith('/share-target')){e.respondWith(takeShare(e.request).catch(()=>Response.redirect(new URL('./',self.registration.scope).href,303)));return}
+  if(e.request.method!=='GET'||u.origin!==location.origin)return;
   e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(m=>m||caches.match('index.html'))))});

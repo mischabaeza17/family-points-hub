@@ -50,7 +50,7 @@ async def main():
         await pg.locator('#surpriseOut [data-metoo]').first.click(); await pg.wait_for_timeout(200)
         await pg.click('[data-act=idea]'); await pg.fill('#id-d','Banff'); await pg.fill('#id-w','lakes'); await pg.click('#ideaForm button[type=submit]')
         t=await pg.inner_text('#view'); print('idea board has Banff:', 'Banff' in t)
-        await pg.click('[data-t=today]'); await pg.click('[data-act=checkin]'); await pg.click('[data-act=checkdone]'); await pg.wait_for_timeout(200)
+        await pg.click('[data-t=today]'); (await pg.click('#view [data-level=full]') if await pg.locator('#view [data-level=full]').count() else None); await pg.click('[data-act=checkin]'); await pg.click('[data-act=checkdone]'); await pg.wait_for_timeout(200)
         g=await pg.evaluate("Object.values(JSON.parse(localStorage.getItem('fph.v2')).people).find(p=>p.name==='Mom').game"); print('after checkin:', g.get('xp'), g.get('streak'), g.get('badges'))
         await pg.click('[data-t=health]'); t=await pg.inner_text('#view'); print('badges grid:', 'Badges' in t, '| credit 14 for partner payer:', 'Credit-safe habits\n14/20' in t or '14/20' in t)
         # reminders dedupe

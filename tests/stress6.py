@@ -37,7 +37,7 @@ async def main():
         await pg.click('.chip[data-sel=mig1]'); t=await pg.inner_text('#view'); print('shared view ok:', 'family card' in t)
         await pg.click('[data-t=learn]') if await pg.locator('[data-t=learn]').count() else None
         nora=await pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('fph.v2')).people)[0]")
-        await pg.click(f'.chip[data-sel="{nora}"]'); await pg.click('[data-t=learn]'); t=await pg.inner_text('#view'); print('glossary:', 'What does that mean?' in t)
+        await pg.click(f'.chip[data-sel="{nora}"]'); await pg.click('[data-t=today]'); (await pg.click('#view [data-level=full]') if await pg.locator('#view [data-level=full]').count() else None); await pg.click('[data-t=learn]'); t=await pg.inner_text('#view'); print('glossary:', 'What does that mean?' in t)
         await pg.click('[data-t=trips]'); t=await pg.inner_text('#view'); print('top up line:', 'Top up from' in t or 'Moves to' in t)
         # finish setup flow -> full
         await pg.click('[data-t=today]'); await pg.click('[data-act=reintake]'); n=0
