@@ -58,11 +58,18 @@ async def main():
             else:
                 break
 
-        # 1) default feed has no pushEndpoint -> Settings shows no Reminders toggle
+        # 1) With PR #3 merged, feed.json now ships a real push endpoint. Confirm the
+        # toggle gating still works by clearing it at runtime and re-rendering settings.
+        await pg.evaluate("""() => {
+            const f = JSON.parse(JSON.stringify(window.__fph.S.feed));
+            f.pushEndpoint = ''; f.pushPublicKey = '';
+            window.__fph.S.feed = f;
+            window.__fph.render();
+        }""")
         await pg.click('#btnSettings'); await pg.wait_for_timeout(150)
         has_toggle = await pg.locator('#sheet button:has-text("Turn on"), #sheet button:has-text("Turn off")').count()
         assert has_toggle==0, 'push toggle must stay hidden until a real worker endpoint is in feed.json'
-        print('OK: push toggle hidden with no endpoint configured')
+        print('OK: push toggle hidden when endpoint cleared')
         await pg.click('#sheet [data-close]'); await pg.wait_for_timeout(100)
 
         # 2) simulate the weekly feed job publishing a real push endpoint+key
