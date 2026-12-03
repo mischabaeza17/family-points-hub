@@ -187,7 +187,12 @@
    "k": "fee",
    "t": "Premium card fees: Sapphire Reserve $795, Amex Platinum $895, Venture X $395",
    "b": "Sapphire Preferred stays $95 and its hotel credit doubled to $100 in June 2026.",
-   "tags": []
+   "tags": [
+    "card:csr",
+    "card:amxp",
+    "card:vx",
+    "card:csp"
+   ]
   },
   {
    "d": "2026-02-07",
@@ -215,7 +220,9 @@
    "do": "Nothing to do",
    "k": "free",
    "t": "National parks: Senior lifetime pass still $80 (62+)",
-   "tags": [],
+   "tags": [
+    "trait:senior"
+   ],
    "url": "https://www.nps.gov/planyourvisit/passes.htm"
   },
   {
@@ -352,5 +359,35 @@
    "FB",
    "CH"
   ]
- }
+ },
+ "cards": [
+  {
+   "id": "pvisa",
+   "n": "Amazon Prime Visa (Chase)",
+   "bank": "Chase",
+   "cur": "CASH",
+   "fee": 0,
+   "r": {
+    "dining": 2,
+    "gas": 2,
+    "other": 1
+   },
+   "perks": [],
+   "note": "5% back at Amazon, Amazon Fresh, Whole Foods and Chase Travel with Prime; 2% restaurants, gas and commuting."
+  }
+ ],
+ "tips": [
+  {
+   "t": "Southwest starts a Saturday nonstop from Austin to San José, Costa Rica on March 13, 2027 (summer adds Liberia/Guanacaste). Rapid Rewards points or Chase points (1:1) can cover it.",
+   "home": "AUS"
+  },
+  {
+   "t": "American's Austin–Aspen nonstop is seasonal; past summer seasons ended around Labor Day. For a September Aspen trip, check the schedule early or plan a connection or Eagle/Vail.",
+   "home": "AUS"
+  },
+  {
+   "t": "Amazon Prime Visa: use it for Amazon and Whole Foods (5% with Prime), but not for dining or travel where your Sapphire earns more.",
+   "card": "pvisa"
+  }
+ ]
 }

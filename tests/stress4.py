@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 URL='http://localhost:8765/index.html'
 IOS='Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1'
 async def intake(pg,name,house,mode,kids,pet,access,game,payer='me',payfull='yes',cards=(),spend=None):
-    await pg.click('[data-act=intake]')
+    (await pg.click('.chip.add') if await pg.locator('.chip.add').count() and await pg.locator('#view [data-act=intake]').count()==0 else await pg.click('#view [data-act=intake]')); (await pg.click('#sheet [data-act=intake]') if await pg.locator('#sheet [data-act=intake]').count() else None)
     await pg.click('.opt[data-o=quick][data-v="0"]'); await pg.fill('#i-name',name); await pg.click(f'.opt[data-v={house}]'); await pg.click('#stepForm button[type=submit]')
     for k,v in kids.items(): await pg.fill(f'#kd-{k}',str(v))
     await pg.click(f'.opt[data-o=pet][data-v={pet}]'); await pg.click(f'.opt[data-o=access][data-v={access}]'); await pg.click('#stepForm button[type=submit]')

@@ -1,4 +1,4 @@
-const C='fph-v5',SH='fph-share',LIB='fph-lib';
+const C='fph-v6',SH='fph-share',LIB='fph-lib';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','app.js','manifest.json','icon-192.png']).catch(()=>{})))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==SH&&k!==LIB).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 /* Android share sheet: screenshots, statement PDFs or a family link shared into the installed app */
@@ -12,4 +12,6 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
   /* screenshot & PDF readers (pinned versions on jsDelivr): keep a copy so import works offline after first use */
   if(e.request.method==='GET'&&u.hostname==='cdn.jsdelivr.net'&&/\/npm\/(tesseract|pdfjs-dist|@tesseract)/.test(u.pathname)){e.respondWith(caches.open(LIB).then(c=>c.match(e.request).then(m=>m||fetch(e.request).then(r=>{if(r.ok||r.type==='opaque')c.put(e.request,r.clone());return r}))));return}
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(m=>m||caches.match('index.html'))))});
+  /* network first; offline: the same file ignoring ?v=…, and the page itself only for page loads (never HTML in place of a script) */
+  const nav=e.request.mode==='navigate';
+  e.respondWith(fetch(e.request).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:!nav}).then(m=>m||(nav?caches.match('index.html',{ignoreSearch:true}).then(x=>x||caches.match('./')):Response.error()))))});

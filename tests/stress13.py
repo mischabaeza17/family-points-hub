@@ -79,7 +79,7 @@ async def main():
         await pg.goto(link.replace('?test=1','?test=1&r=5')); await pg.wait_for_timeout(250)
         check('setup over family card asks first', "own phone" in await pg.inner_text('#sheetIn') and await E(pg,"S.people.mom1.shared===true"))
         # back during setup goes to previous step
-        await pg.click('#sheet [data-close]'); await pg.click('[data-act=intake]') if await pg.locator('[data-act=intake]').count() else await E(pg,"0")
+        await pg.click('#sheet [data-close]'); (await pg.click('.chip.add') if await pg.locator('.chip.add').count() and await pg.locator('#view [data-act=intake]').count()==0 else await pg.click('#view [data-act=intake]')); (await pg.click('#sheet [data-act=intake]') if await pg.locator('#sheet [data-act=intake]').count() else None) if await pg.locator('[data-act=intake]').count() else await E(pg,"0")
         await ctx.close(); await b.close()
     fails=[k for k,v in R.items() if not v]; print('FAILS:',fails); print('ERRORS:',json.dumps(errs,indent=1))
 asyncio.run(main())

@@ -12,7 +12,7 @@ async def main():
         pg.on('pageerror',lambda e:errs.append('PAGEERR '+str(e))); pg.on('console',lambda m:errs.append('CONSOLE '+m.text) if m.type=='error' else None)
         await pg.goto(URL)
         # quick setup: name typed then toggle keeps name
-        await pg.click('[data-act=intake]'); await pg.fill('#i-name','Nora'); await pg.click('.opt[data-o=quick][data-v="0"]'); await pg.click('.opt[data-o=quick][data-v="1"]')
+        (await pg.click('.chip.add') if await pg.locator('.chip.add').count() and await pg.locator('#view [data-act=intake]').count()==0 else await pg.click('#view [data-act=intake]')); (await pg.click('#sheet [data-act=intake]') if await pg.locator('#sheet [data-act=intake]').count() else None); await pg.fill('#i-name','Nora'); await pg.click('.opt[data-o=quick][data-v="0"]'); await pg.click('.opt[data-o=quick][data-v="1"]')
         print('name kept after toggle:', await pg.input_value('#i-name')=='Nora')
         steps=0
         while await pg.locator('#stepForm').count() and steps<10:
