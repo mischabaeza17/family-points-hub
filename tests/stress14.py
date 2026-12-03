@@ -54,7 +54,7 @@ async def main():
         for i in range(60):
             await pg.wait_for_timeout(500)
             if await pg.locator('#smartForm').count() or 'No balances' in await pg.inner_text('#smartOut'): break
-        vals=await pg.evaluate("[...document.querySelectorAll('#smartForm [data-sp]')].map(s=>s.value+':'+document.getElementById('sa-'+s.dataset.sp).value)")
+        vals=await pg.evaluate("[...document.querySelectorAll('#smartForm [data-sp]')].map(s=>s.value+':'+document.getElementById('sa-'+s.dataset.sp).value.replace(/,/g,''))")
         print('pdf found:',vals, await pg.evaluate("[...document.querySelectorAll('#smartForm [data-sc]')].map(c=>c.dataset.sc)"))
         check('PDF: Ultimate Rewards 123,456 found', 'UR:123456' in vals)
         check('PDF: Delta 45,250 found', 'DL:45250' in vals)
@@ -67,7 +67,7 @@ async def main():
         for i in range(120):
             await pg.wait_for_timeout(500)
             if await pg.locator('#smartForm').count() or 'No balances' in await pg.inner_text('#smartOut'): break
-        vals=await pg.evaluate("[...document.querySelectorAll('#smartForm [data-sp]')].map(s=>s.value+':'+document.getElementById('sa-'+s.dataset.sp).value)")
+        vals=await pg.evaluate("[...document.querySelectorAll('#smartForm [data-sp]')].map(s=>s.value+':'+document.getElementById('sa-'+s.dataset.sp).value.replace(/,/g,''))")
         print('shots found:',vals)
         check('screenshot: United 67,890', 'UA:67890' in vals)
         check('scanned PDF via OCR: Hilton 212,000', 'HH:212000' in vals)

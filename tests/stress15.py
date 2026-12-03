@@ -48,12 +48,14 @@ async def main():
         await hp.click('[data-handoff=mom1]'); await hp.click('[data-act=sendsetup]'); await hp.wait_for_timeout(400)
         clip=await hp.evaluate('navigator.clipboard.readText()'); slink=clip[clip.index('http'):]
         await hp.click('#sheet summary'); await hp.click('[data-act=handoffdone]'); await hp.wait_for_timeout(400)
-        check('helper copy is a family card with pinned key, no private key', await E(hp,"S.people.mom1.shared&&!!S.people.mom1.pk&&!S.people.mom1.sk&&!S.people.mom1.credit.payFull"))
+        check('setup link carries no private key', 'sk' not in json.dumps(unb64(slink.split('#setup=')[1])['p']) and '"d"' not in json.dumps(unb64(slink.split('#setup=')[1])))
+        check('setup link keeps Simple mode', unb64(slink.split('#setup=')[1])['p'].get('level') in ('simple','full'))
+        check('helper copy is a family card, private data gone, waiting for her key', await E(hp,"S.people.mom1.shared&&!S.people.mom1.pk&&!S.people.mom1.sk&&!S.people.mom1.credit.payFull"))
         mctx,mp=await ctxpage(); await mp.goto(slink); await mp.wait_for_timeout(500); await mp.click('#sheet [data-close]')
         await E(mp,"(S.people.mom1.bal[0].amt=61000,saveLocal(),render(),1)"); await mp.evaluate("navigator.share=undefined")
         await E(mp,"(S.sel='mom1',render())"); await mp.click('#view [data-share=mom1]'); await mp.wait_for_timeout(400); mlink=await mp.input_value('#shareTxt')
         await hp.goto(mlink.replace('?test=1','?test=1&h=1')); await hp.wait_for_timeout(400)
-        check("Mom's own update verifies on helper phone", await E(hp,"S.people.mom1.bal[0].amt===61000"))
+        check("Mom's own signed update lands and pins her key", await E(hp,"S.people.mom1.bal[0].amt===61000&&!!S.people.mom1.pk"))
         # simple mode hides Ask AI; copy error details exists
         await E(mp,"(S.people.mom1.level='simple',saveLocal(),render(),1)"); await mp.wait_for_timeout(100)
         check('simple mode hides Ask AI button', await mp.evaluate("getComputedStyle(document.getElementById('fab')).display==='none'"))
