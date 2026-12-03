@@ -1,0 +1,18 @@
+name = "fph-push"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# After creating a KV namespace in the dashboard (Workers & Pages → KV),
+# put its id here, or bind it by name when using the dashboard's quick-edit.
+kv_namespaces = [
+  { binding = "PUSH_KV", id = "REPLACE_WITH_KV_NAMESPACE_ID" }
+]
+
+# Runs once a day to check whose next due item is within 3 days and send one push.
+[triggers]
+crons = ["0 13 * * *"]
+
+# VAPID_PUBLIC is a plain var (not secret); VAPID_PRIVATE_D must be set as a
+# Secret in the dashboard (Settings → Variables → Encrypt), never committed here.
+[vars]
+VAPID_PUBLIC = "REPLACE_WITH_YOUR_VAPID_PUBLIC_KEY_AFTER_GENERATING_ONE"

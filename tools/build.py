@@ -11,7 +11,7 @@ js="\n;\n".join(blocks)
 parts=re.split(r"<script>[\s\S]*?</script>",s)
 html="".join(parts[:-1])+'<script src="app.js?v=%s"></script>'%ver+parts[-1]
 csp=("default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob: https://cdn.jsdelivr.net; "
-     "connect-src 'self' https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; img-src 'self' data: blob:; "
+     "connect-src 'self' https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://*.workers.dev; img-src 'self' data: blob:; "
      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
      "object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'")
 html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="%s">\n<meta name="referrer" content="no-referrer">'%csp,1)
