@@ -63,7 +63,7 @@ async def main():
         check('coral button contrast >= 4.5', await pg.evaluate("""(()=>{const b=document.querySelector('.btn.coral');const c=getComputedStyle(b).backgroundColor.match(/\\d+/g).map(Number);const L=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4};const l=.2126*L(c[0])+.7152*L(c[1])+.0722*L(c[2]);return 1.05/(l+.05)>=4.5})()"""))
         small=await pg.evaluate("[...document.querySelectorAll('#view button')].filter(x=>x.offsetParent&&x.getBoundingClientRect().height<43).map(x=>x.textContent.trim()).slice(0,5)")
         check('tap targets >= 44px (today)', len(small)==0 or print('small:',small))
-        await pg.click('[data-act=intake]'); await pg.fill('#i-name','Zed')
+        (await pg.click('.chip.add') if await pg.locator('.chip.add').count() and await pg.locator('#view [data-act=intake]').count()==0 else await pg.click('#view [data-act=intake]')); (await pg.click('#sheet [data-act=intake]') if await pg.locator('#sheet [data-act=intake]').count() else None); await pg.fill('#i-name','Zed')
         for _ in range(3): await pg.click('#stepForm button[type=submit]'); await pg.wait_for_timeout(60)
         await pg.fill('#cardq','delta'); await pg.wait_for_timeout(60)
         vis=await pg.evaluate("[...document.querySelectorAll('.opt[data-o=cards]')].filter(b=>b.style.display!=='none').map(b=>b.textContent)")

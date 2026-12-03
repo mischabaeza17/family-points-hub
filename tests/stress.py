@@ -48,7 +48,7 @@ async def main():
         xss=await pg.evaluate("document.querySelectorAll('img[src=x]').length")
         print('XSS imgs injected:',xss)
         # T2 second person: young family coach, work traveler, carries balance
-        await pg.click('[data-act=intake]')
+        (await pg.click('.chip.add') if await pg.locator('.chip.add').count() and await pg.locator('#view [data-act=intake]').count()==0 else await pg.click('#view [data-act=intake]')); (await pg.click('#sheet [data-act=intake]') if await pg.locator('#sheet [data-act=intake]').count() else None)
         await pg.click('.opt[data-o=quick][data-v="0"]'); await pg.fill('#i-name','Dani'); await pg.click('.opt[data-v=family]'); await pg.click('#stepForm button[type=submit]'); await pg.click('#stepForm button[type=submit]')
         await pg.click('.opt[data-v=coach]'); await pg.click('#stepForm button[type=submit]')
         await pg.fill('#i-home','SAT'); await pg.click('.opt[data-o="work.freq"][data-v=often]'); await pg.click('.opt[data-o="work.personalCard"][data-v=yes]'); await pg.click('#stepForm button[type=submit]')

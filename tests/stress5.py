@@ -12,7 +12,7 @@ async def main():
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append('PAGEERR '+str(e))); pg.on('console',lambda m:errs.append('CONSOLE '+m.text) if m.type=='error' else None)
         await pg.goto(URL)
         # skip-through intake with unicode long name
-        await pg.click('[data-act=intake]'); await pg.fill('#i-name','José-María Ñúñez de la Peña Grande'); await pg.click('#stepForm button[type=submit]')
+        (await pg.click('.chip.add') if await pg.locator('.chip.add').count() and await pg.locator('#view [data-act=intake]').count()==0 else await pg.click('#view [data-act=intake]')); (await pg.click('#sheet [data-act=intake]') if await pg.locator('#sheet [data-act=intake]').count() else None); await pg.fill('#i-name','José-María Ñúñez de la Peña Grande'); await pg.click('#stepForm button[type=submit]')
         for _ in range(8):
             if not await pg.locator('#stepForm').count(): break
             if await pg.locator('[data-step=skip]').count(): await pg.click('[data-step=skip]')

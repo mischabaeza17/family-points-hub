@@ -40,7 +40,7 @@ async def main():
         await pg.click('[data-act=recover]'); await pg.wait_for_timeout(100)
         # storage full simulation
         await pg.evaluate("(()=>{const o=Storage.prototype.setItem;Object.defineProperty(Storage.prototype,'setItem',{configurable:true,value:function(k,v){if(k==='fph.v2')throw new DOMException('full','QuotaExceededError');return o.call(this,k,v)}})})()")
-        await pg.click('[data-act=intake]'); await pg.fill('#i-name','Q'); 
+        (await pg.click('.chip.add') if await pg.locator('.chip.add').count() and await pg.locator('#view [data-act=intake]').count()==0 else await pg.click('#view [data-act=intake]')); (await pg.click('#sheet [data-act=intake]') if await pg.locator('#sheet [data-act=intake]').count() else None); await pg.fill('#i-name','Q'); 
         for _ in range(5):
             if await pg.locator('#stepForm').count(): await pg.click('#stepForm button[type=submit]'); await pg.wait_for_timeout(80)
         await pg.wait_for_timeout(300); print('quota warning:', "Couldn't save" in await pg.inner_text('#sheetIn') if await pg.locator('#sheet.on').count() else 'no sheet')
