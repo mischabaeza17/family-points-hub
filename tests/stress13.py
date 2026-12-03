@@ -51,7 +51,8 @@ async def main():
         # relative later re-shares -> lands
         key=await E(pg,"S.people.mom1.shareKey")
         await pg.goto(URL.replace('?test=1','?test=1&r=3')+'#join='+b64({'v':1,'id':'mom1','k':key,'name':'Mom','bal':[['UA',55555,'']],'at':int(datetime.datetime.now().timestamp()*1000)+5000})); await pg.wait_for_timeout(200)
-        check('relative update after handoff lands', await E(pg,"S.people.mom1.bal.some(b=>b.amt===55555)"))
+        check('unsigned update after handoff rejected (signed cards required)', not await E(pg,"S.people.mom1.bal.some(b=>b.amt===55555)"))
+        if await pg.locator('#sheet.on').count(): await pg.click('#sheet [data-close]')
         # M3 recover keeps corrupt copy
         await pg.evaluate("localStorage.setItem('fph.v2','{bad json')"); await pg.reload(); await pg.wait_for_timeout(200)
         await pg.click('[data-act=recover]'); check('damaged copy kept after Continue', await pg.evaluate("localStorage.getItem('fph.v2.corrupt')==='{bad json'"))
