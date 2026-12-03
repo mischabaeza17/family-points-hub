@@ -67,7 +67,15 @@ main{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px) 150px}
 .grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:860px){.grid.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 .card{background:var(--glass-bg,var(--card));backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--glass-brd,var(--line));border-radius:20px;padding:16px;box-shadow:var(--sh-sm),var(--sh-inner);transition:transform .18s ease,box-shadow .2s ease}
-@supports not (backdrop-filter:blur(1px)){.card{background:var(--card)}}
+/* Solid-background fallback for every glass surface on older devices (iPhone SE, pre-Chrome 76).
+   Also disable backdrop-filter entirely in Simple mode to avoid scroll jank on the screens
+   retirees actually touch. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .card,.tile,.rec,.updbar,.toast,.sheet .in,.sheet,.btn.alt,.chip{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .sheet{background:rgba(0,0,0,.5)}.sheet .in{background:var(--bg)}.updbar,.toast{background:var(--seaD)}.chip{background:rgba(255,255,255,.15)}
+}
+.simple .card,.simple .tile,.simple .rec,.simple .updbar,.simple .toast,.simple .sheet .in{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}
+.simple .sheet .in{background:var(--bg)}.simple .updbar,.simple .toast{background:var(--seaD);color:#fff}
 .card:hover{box-shadow:var(--sh-md)}
 .ticket{position:relative;background:var(--grad-sea,var(--tk,light-dark(#0b4f5c,#0f5a64)));color:#fff;border-radius:24px;padding:22px 22px 18px;overflow:hidden;box-shadow:var(--sh-lg),inset 0 1px 0 rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.08)}
 .ticket::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 500px 200px at 20% -40%,rgba(255,255,255,.22),transparent 60%),radial-gradient(ellipse 400px 300px at 110% 110%,rgba(195,71,34,.18),transparent 60%);pointer-events:none}
