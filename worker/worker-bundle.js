@@ -23,6 +23,11 @@ const ALLOWED_ORIGINS = [
   'https://claude.ai'
 ];
 
+/* Known push-service hosts — a /subscribe body's endpoint must land on one of these.
+   This blocks SSRF-style abuse where an attacker posts an arbitrary URL to make the
+   cron POST to it. */
+const PUSH_HOST_RE = /^https:\/\/([a-z0-9-]+\.)*(push\.services\.mozilla\.com|googleapis\.com|windows\.com|apple\.com|push\.apple\.com|wns\.windows\.com|api\.push\.apple\.com)\/[^\s]*$/;
+
 function b64uToBytes(s) {
   s = s.replace(/-/g, '+').replace(/_/g, '/');
   while (s.length % 4) s += '=';
@@ -118,10 +123,12 @@ async function sendPush(sub, vapid, count) {
   });
 }
 
-function keyFor(endpoint) {
-  let h = 0;
-  for (let i = 0; i < endpoint.length; i++) h = (h * 31 + endpoint.charCodeAt(i)) >>> 0;
-  return 'sub:' + h.toString(16) + ':' + endpoint.slice(-24).replace(/[^a-zA-Z0-9]/g, '');
+async function keyFor(endpoint) {
+  const buf = new TextEncoder().encode(endpoint);
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+  let hex = '';
+  for (let i = 0; i < 16; i++) hex += hash[i].toString(16).padStart(2, '0');
+  return 'sub:' + hex;
 }
 
 function cors(origin) {
@@ -185,17 +192,25 @@ export default {
     }
     if (req.method !== 'POST') return new Response('not found', { status: 404, headers });
 
+    /* Origin allow-list: reject state-changing POSTs that don't come from the deployed
+       sites. Browsers send Origin; a curl can spoof it, but the endpoint-host check
+       below stops the main abuse (writing arbitrary endpoints to KV). */
+    if (!ALLOWED_ORIGINS.includes(origin)) return j({ error: 'forbidden origin' }, 403, headers);
+
     let body;
     try { body = await req.json(); } catch (e) { return j({ error: 'bad json' }, 400, headers); }
 
     if (url.pathname === '/subscribe') {
       if (!body || !body.endpoint || !body.keys || !body.keys.p256dh || !body.keys.auth) return j({ error: 'bad subscription' }, 400, headers);
-      await env.PUSH_KV.put(keyFor(body.endpoint), JSON.stringify({ endpoint: body.endpoint, keys: { p256dh: body.keys.p256dh, auth: body.keys.auth }, nextDue: null, count: 0, notifiedFor: null }));
+      if (!PUSH_HOST_RE.test(body.endpoint)) return j({ error: 'endpoint must be a known push service' }, 400, headers);
+      if (body.endpoint.length > 1024) return j({ error: 'endpoint too long' }, 400, headers);
+      if (body.keys.p256dh.length > 200 || body.keys.auth.length > 50) return j({ error: 'keys malformed' }, 400, headers);
+      await env.PUSH_KV.put(await keyFor(body.endpoint), JSON.stringify({ endpoint: body.endpoint, keys: { p256dh: body.keys.p256dh, auth: body.keys.auth }, nextDue: null, count: 0, notifiedFor: null }));
       return j({ ok: true }, 200, headers);
     }
     if (url.pathname === '/sync') {
       if (!body || !body.endpoint) return j({ error: 'missing endpoint' }, 400, headers);
-      const k = keyFor(body.endpoint);
+      const k = await keyFor(body.endpoint);
       const existing = await env.PUSH_KV.get(k);
       if (!existing) return j({ error: 'not subscribed' }, 404, headers);
       const rec = JSON.parse(existing);
@@ -207,7 +222,7 @@ export default {
     }
     if (url.pathname === '/unsubscribe') {
       if (!body || !body.endpoint) return j({ error: 'missing endpoint' }, 400, headers);
-      await env.PUSH_KV.delete(keyFor(body.endpoint));
+      await env.PUSH_KV.delete(await keyFor(body.endpoint));
       return j({ ok: true }, 200, headers);
     }
     return j({ error: 'not found' }, 404, headers);
