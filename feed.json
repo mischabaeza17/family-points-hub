@@ -3,7 +3,7 @@
  "deals": [
   {
    "b": 80,
-   "catch": "Ends tomorrow, and IHG points are cheap (worth only about 0.55 cents each), so 80% rarely beats simply buying points; transfers can't be undone.",
+   "catch": "Ends tomorrow. IHG points run about 0.69 cents at the average, as low as 0.55 at the floor — even with the +80% bonus (~1.24 cents per Chase point), that still trails Chase's own ~2.1 cent benchmark. Transfers can't be undone.",
    "e": "2026-12-03",
    "f": "UR",
    "post": "Not published; check that 80% shows on the transfer screen before you confirm.",
@@ -13,7 +13,7 @@
   },
   {
    "b": 30,
-   "catch": "Ends tomorrow; Wyndham points are worth only about 0.55 cents, so only move points for a Wyndham stay you've already priced.",
+   "catch": "Ends tomorrow. Wyndham runs as low as 0.55 cents at the floor but averages 1.1-1.9 cents on good Vacasa or all-inclusive bookings. Only transfer for a stay you've already priced — transfers can't be undone.",
    "e": "2026-12-03",
    "f": "UR",
    "post": "Not published; check that 30% shows on the transfer screen before you confirm.",
@@ -92,7 +92,7 @@
    "d": "2026-11-30",
    "k": "rule",
    "t": "British Airways Household Account: pool Avios with up to 7 people",
-   "b": "BA lets up to seven people (kids included) pool Avios in one household account, and no longer requires everyone to live at the same address. Members must stay at least six months.",
+   "b": "BA lets up to seven people (kids included) pool Avios in one household account. BA no longer enforces the same-address rule (though some of its older T&C pages still reference it, so you may still see the question during setup). Members must stay at least six months.",
    "do": "If two or more of you collect Avios, the head of household can set this up free on ba.com.",
    "url": "https://www.britishairways.com/content/the-british-airways-club/about-the-club/household-accounts",
    "tags": [
