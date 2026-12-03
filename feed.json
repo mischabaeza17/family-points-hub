@@ -104,7 +104,7 @@
    "d": "2026-11-23",
    "do": "Only transfer when you have a specific booking priced.",
    "k": "deal",
-   "t": "Amex → Marriott +35% through Dec 10; Chase → Virgin Atlantic +40% through Dec 30",
+   "t": "Amex \u2192 Marriott +35% through Dec 10; Chase \u2192 Virgin Atlantic +40% through Dec 30",
    "tags": [
     "cur:MR",
     "cur:UR"
@@ -162,7 +162,7 @@
    "d": "2026-10-01",
    "k": "rule",
    "t": "Sapphire Preferred: Hyatt transfers now 4:3, anniversary bonus gone",
-   "b": "Since Oct 1, 2026 every Sapphire Preferred and Ink Business Preferred cardholder transfers Chase points to Hyatt at 4:3 (1,000 → 750). Sapphire Reserve keeps 1:1. The card also earns 3x at gas stations now.",
+   "b": "Since Oct 1, 2026 every Sapphire Preferred and Ink Business Preferred cardholder transfers Chase points to Hyatt at 4:3 (1,000 \u2192 750). Sapphire Reserve keeps 1:1. The card also earns 3x at gas stations now.",
    "do": "If someone in your household has Sapphire Reserve, combine Chase points to them before a Hyatt transfer. Otherwise compare Hyatt with other partners first.",
    "url": "https://www.nerdwallet.com/travel/news/chase-sapphire-preferred-hyatt-transfer-changes",
    "tags": [
@@ -175,7 +175,7 @@
    "d": "2026-09-09",
    "do": "Pick any AAdvantage milestone awards before Dec 31 if you're a Hyatt member.",
    "k": "rule",
-   "t": "American–Hyatt partnership ends",
+   "t": "American\u2013Hyatt partnership ends",
    "tags": [
     "air:AA",
     "hot:HY"
@@ -229,7 +229,7 @@
    "d": "2026-01-01",
    "k": "free",
    "t": "Bank of America cardholders: free museums the 1st full weekend each month",
-   "b": "Museums on Us — one free general admission per cardholder with photo ID.",
+   "b": "Museums on Us \u2014 one free general admission per cardholder with photo ID.",
    "tags": [
     "card:boa"
    ]
@@ -378,16 +378,18 @@
  ],
  "tips": [
   {
-   "t": "Southwest starts a Saturday nonstop from Austin to San José, Costa Rica on March 13, 2027 (summer adds Liberia/Guanacaste). Rapid Rewards points or Chase points (1:1) can cover it.",
+   "t": "Southwest starts a Saturday nonstop from Austin to San Jos\u00e9, Costa Rica on March 13, 2027 (summer adds Liberia/Guanacaste). Rapid Rewards points or Chase points (1:1) can cover it.",
    "home": "AUS"
   },
   {
-   "t": "American's Austin–Aspen nonstop is seasonal; past summer seasons ended around Labor Day. For a September Aspen trip, check the schedule early or plan a connection or Eagle/Vail.",
+   "t": "American's Austin\u2013Aspen nonstop is seasonal; past summer seasons ended around Labor Day. For a September Aspen trip, check the schedule early or plan a connection or Eagle/Vail.",
    "home": "AUS"
   },
   {
    "t": "Amazon Prime Visa: use it for Amazon and Whole Foods (5% with Prime), but not for dining or travel where your Sapphire earns more.",
    "card": "pvisa"
   }
- ]
+ ],
+ "pushPublicKey": "BCA3L0KXwSCmsjzNuB5n5T_bbl0ofcqDWaAtWDiCTgf0y0lf4L364t5mRS1gdUrSjl82XjUYwCx83Rf-0-XnEMc",
+ "pushEndpoint": ""
 }
