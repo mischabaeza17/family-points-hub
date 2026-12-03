@@ -1,0 +1,22 @@
+name: Check the app before it goes live
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Built files match the source (src/hub.html)
+        run: |
+          python3 tools/build.py src/hub.html /tmp/out
+          cmp index.html /tmp/out/index.html && cmp app.js /tmp/out/app.js || (echo "index.html/app.js are out of date: run python3 tools/build.py src/hub.html ." && exit 1)
+      - name: App code has no syntax errors
+        run: node --check /tmp/out/app.js
+      - name: Weekly feed is valid
+        run: python3 tools/check_feed.py feed.json
+      - name: Manifest and service worker are valid
+        run: |
+          python3 -c "import json;json.load(open('manifest.json'))"
+          node --check sw.js
