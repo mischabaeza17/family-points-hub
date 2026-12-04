@@ -23,9 +23,9 @@ async def main():
         check('goal booking help present', 'Check prices & award seats' in t or 'Ready — how to book' in t)
         await pg.click('.goalhelp summary >> nth=0'); h=await pg.inner_html('.goalhelp >> nth=0')
         check('goal help links to cash price and United award search', 'google.com/travel/flights' in h and 'united.com' in h)
-        # family view tucks extras unless game is on (Mom has game on -> inline); turn it off
-        await E(pg,"(S.people.mom1.game.on=false,saveLocal(),S.sel='fam',S.tab='today',render())"); t=await pg.inner_text('#view')
-        check('family fun tucked away when nobody plays', 'Family fun' in t)
+        # game mode removed: family view never shows quests/leaderboard/'Family fun' wrapper
+        await E(pg,"(S.sel='fam',S.tab='today',render())"); t=await pg.inner_text('#view')
+        check('no game extras in family view', 'Family fun' not in t and 'Family quests' not in t and 'leaderboard' not in t.lower())
         # simple: next step before update button
         await E(pg,"(S.sel='mom1',S.tab='today',render())"); hv=await pg.inner_html('#view')
         check('simple: next step comes before Update button', hv.find('Your next step') < hv.find('Update my points'))

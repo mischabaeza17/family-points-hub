@@ -31,7 +31,7 @@ async def main():
         await pg.reload(); await pg.click('.chip[data-sel=fam]'); await pg.click('[data-t=today]'); await pg.wait_for_timeout(200)
         t=await pg.inner_text('#view')
         print('better together:', 'Better together' in t, [l for l in t.split('\n') if 'unlock' in l][:1])
-        print('quests:', [l for l in t.split('\n') if '/6 done' in l][:1], '| dream team done:', '✓ Dream team' in t, '| streak squad:', '✓ Streak squad' in t)
+        assert 'Family quests' not in t and 'Streak squad' not in t, 'quests removed'; print('quests removed:', True)
         print('saved stub:', '$850' in t)
         await pg.screenshot(path='/home/claude/tests/60_family_together.png',full_page=True)
         await pg.click('.chip[data-sel=mig1]'); t=await pg.inner_text('#view'); print('shared view ok:', 'family card' in t)

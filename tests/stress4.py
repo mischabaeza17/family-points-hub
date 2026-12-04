@@ -9,7 +9,7 @@ async def intake(pg,name,house,mode,kids,pet,access,game,payer='me',payfull='yes
     await pg.click('.opt[data-o=quick][data-v="0"]'); await pg.fill('#i-name',name); await pg.click(f'.opt[data-v={house}]'); await pg.click('#stepForm button[type=submit]')
     for k,v in kids.items(): await pg.fill(f'#kd-{k}',str(v))
     await pg.click(f'.opt[data-o=pet][data-v={pet}]'); await pg.click(f'.opt[data-o=access][data-v={access}]'); await pg.click('#stepForm button[type=submit]')
-    await pg.click(f'.opt[data-o=mode][data-v={mode}]'); await pg.click(f'.opt[data-o=gameon][data-v="{game}"]'); await pg.click('#stepForm button[type=submit]')
+    await pg.click(f'.opt[data-o=mode][data-v={mode}]'); assert await pg.locator('.opt[data-o=gameon]').count()==0, 'game question should be gone'; await pg.click('#stepForm button[type=submit]')
     await pg.fill('#i-home','AUS'); await pg.click('.opt[data-o="work.style"][data-v=hybrid]'); await pg.click('#stepForm button[type=submit]')
     await pg.click('.opt[data-o=hot][data-v=IHG]'); await pg.click('#stepForm button[type=submit]')
     pre=await pg.inner_text('#stepForm'); await pg.click('#stepForm button[type=submit]')
@@ -41,18 +41,18 @@ async def main():
         if await pg.locator('#sheet.on').count(): await pg.click('#sheet [data-close]')
         await pg.click('[data-t=today]'); t=await pg.inner_text('#view'); print('dog recs:', 'Pet-friendly' in t or 'Large dog' in t)
         await pg.click('[data-t=trips]'); t=await pg.inner_text('#view'); print('checklist pet:', 'With your pet' in t)
-        # Mom: retired, game on, partner pays, slower pace
+        # Mom: retired, partner pays, slower pace (game mode removed Dec 2026)
         await intake(pg,'Mom','retired','auto',{},'none','pace','1',payer='partner',payfull=None,cards=['cdc'])
-        print('setup toast/badge xp:', await pg.evaluate("Object.values(JSON.parse(localStorage.getItem('fph.v2')).people).find(p=>p.name==='Mom').game"))
+        g0=await pg.evaluate("Object.values(JSON.parse(localStorage.getItem('fph.v2')).people).find(p=>p.name==='Mom').game"); assert not g0.get('on'), 'game must be off'; print('game off after setup:', not g0.get('on'))
         if await pg.locator('#sheet.on').count(): await pg.click('#sheet [data-close]')
-        await pg.click('[data-t=today]'); t=await pg.inner_text('#view'); print('game card:', 'XP' in t, '| AU rec:', "partner" in t.lower())
+        await pg.click('[data-t=today]'); t=await pg.inner_text('#view'); assert 'XP' not in t, 'no XP card'; print('no game card:', 'XP' not in t, '| AU rec:', "partner" in t.lower())
         await pg.click('[data-t=trips]'); await pg.click('[data-act=surprise]'); s=await pg.inner_text('#surpriseOut'); print('surprise picks:', s.split('\n')[0:1])
         await pg.locator('#surpriseOut [data-metoo]').first.click(); await pg.wait_for_timeout(200)
         await pg.click('[data-act=idea]'); await pg.fill('#id-d','Banff'); await pg.fill('#id-w','lakes'); await pg.click('#ideaForm button[type=submit]')
         t=await pg.inner_text('#view'); print('idea board has Banff:', 'Banff' in t)
         await pg.click('[data-t=today]'); (await pg.click('#view [data-level=full]') if await pg.locator('#view [data-level=full]').count() else None); await pg.click('[data-act=checkin]'); await pg.click('[data-act=checkdone]'); await pg.wait_for_timeout(200)
-        g=await pg.evaluate("Object.values(JSON.parse(localStorage.getItem('fph.v2')).people).find(p=>p.name==='Mom').game"); print('after checkin:', g.get('xp'), g.get('streak'), g.get('badges'))
-        await pg.click('[data-t=health]'); t=await pg.inner_text('#view'); print('badges grid:', 'Badges' in t, '| credit 14 for partner payer:', 'Credit-safe habits\n14/20' in t or '14/20' in t)
+        g=await pg.evaluate("Object.values(JSON.parse(localStorage.getItem('fph.v2')).people).find(p=>p.name==='Mom').game"); assert not g.get('on') and not g.get('xp'), 'check-in must not award XP'; print('check-in, no XP:', g.get('xp'))
+        await pg.click('[data-t=health]'); t=await pg.inner_text('#view'); assert 'Badges' not in t, 'badges grid gone'; print('no badges grid:', 'Badges' not in t, '| credit 14 for partner payer:', 'Credit-safe habits\n14/20' in t or '14/20' in t)
         # reminders dedupe
         await pg.click('[data-t=today]'); await pg.click('#view [data-act=remind]'); n1=await pg.locator('#sheet a[data-addone]').count()
         await pg.locator('#sheet a[data-addall]').click(); await pg.wait_for_timeout(200); await pg.click('#sheet [data-close]')
@@ -61,8 +61,8 @@ async def main():
         await pg.click('#view [data-share]'); await pg.click('#sheet [data-close]')
         await pg.click('[data-t=trips]'); await pg.click('[data-act=idea]'); await pg.fill('#id-d','Lisbon'); await pg.click('#ideaForm button[type=submit]')
         await pg.click('[data-t=today]'); t=await pg.inner_text('#view'); print('reshare nudge:', 'changed' in t)
-        # family view leaderboard needs 2 game players -> turn on game for Lucia
-        await pg.click('[data-sel=fam]'); t=await pg.inner_text('#view'); print('family idea board:', 'Idea board' in t)
+        # family view: idea board stays; leaderboard/quests removed
+        await pg.click('[data-sel=fam]'); t=await pg.inner_text('#view'); assert 'leaderboard' not in t.lower() and 'Family quests' not in t; print('family idea board:', 'Idea board' in t, '| no leaderboard/quests: True')
         await pg.screenshot(path='/home/claude/tests/40_family.png',full_page=True)
         ow=await pg.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"); print('overflow:', ow)
         # whats new on version bump
