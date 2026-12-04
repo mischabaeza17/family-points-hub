@@ -3,8 +3,8 @@
 Owner: Miguel (not a coder). He approves changes by opening the **email GitHub sends him when a PR is opened** and tapping **Merge** from that notification page. Do not tell him to open the GitHub app — he prefers to merge from email. Keep every step below. Don't ask him to run commands.
 
 ## What updates itself (no deploy)
-- `feed.json` is refreshed every Sunday by the scheduled task "Family Points Hub weekly refresh". It can change deals, news, point values (`vals`), fees, transfer partners, referral amounts (`refs`), **add or update cards** (`cards`) and **add expert tips** (`tips`). The app validates every item and drops anything malformed.
-- New cards, fee changes, rule changes and tips therefore go in `feed.json`, not in code, whenever possible.
+- `feed.json` is refreshed every Sunday by the scheduled task "Family Points Hub weekly refresh". It can change deals, news, point values (`vals`), fees, transfer partners, referral amounts (`refs`), **add or update cards** (`cards`), **add expert tips** (`tips`) and **replace a card's statement credits** (`credits`: `{cardId: [[key, label, amount, m|q|h|y|cm]]}`; an empty list removes them). The app validates every item and drops anything malformed.
+- New cards, fee changes, rule changes, credit changes and tips therefore go in `feed.json`, not in code, whenever possible.
 
 ## Changing the app itself
 1. Edit only `src/hub.html` (the single source file). Never hand-edit `index.html` or `app.js`.
