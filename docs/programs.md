@@ -1,4 +1,4 @@
-# Family Points Hub — program coverage index
+# PointHouse — program coverage index
 
 What the app recognises today, what's genuinely missing, and what's deliberately out of scope.
 

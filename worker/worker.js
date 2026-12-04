@@ -3,7 +3,7 @@
      PUSH_KV          — KV namespace binding (create one, bind it under this name)
      VAPID_PUBLIC     — the VAPID public key (safe to be non-secret, but set as a var either way)
      VAPID_PRIVATE_D  — the VAPID private key's "d" value (SECRET — set as an encrypted secret)
-   CORS is locked to the Family Points Hub's own origin(s) below — edit ORIGIN if the site moves.
+   CORS is locked to the PointHouse's own origin(s) below — edit ORIGIN if the site moves.
 */
 import { handleSubscribe, handleSync, handleUnsubscribe, runCron } from './push-core.js';
 

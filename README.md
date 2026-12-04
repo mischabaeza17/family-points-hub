@@ -1,4 +1,6 @@
-# Family Points Hub
+# PointHouse
+
+*Your family's points, all in one place.* (Formerly Family Points Hub.)
 
 A free app for the family's travel points, cards, trips and credit health, with a shared family hub for pooling, gifting and referrals. It works on Android and iPhone. No accounts, no coding, nothing to maintain.
 

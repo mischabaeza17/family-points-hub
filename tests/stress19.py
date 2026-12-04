@@ -19,7 +19,7 @@ async def main():
         await pg.click('.chip.add'); t=await pg.inner_text('#sheetIn')
         check('Add person offers invite / set up / paste', all(x in t for x in ['Invite them','Set it up for them','Paste their link']))
         await pg.fill('#ap-name','Shelly'); await pg.click('[data-act=apinvite]'); await pg.wait_for_timeout(200)
-        check('invite with just a name copies an invite', 'Family Points Hub' in await pg.evaluate('navigator.clipboard.readText()'))
+        check('invite with just a name copies an invite', 'PointHouse' in await pg.evaluate('navigator.clipboard.readText()'))
         await E(pg,"(S.sel='fam',S.tab='today',closeSheet&&0,render())") ; await pg.click('#sheet [data-close]') if await pg.locator('#sheet.on').count() else None
         await E(pg,"(S.sel='fam',S.tab='today',render())")
         check('Shelly shows as invited', 'invited' in (await pg.inner_text('#view')).lower() and await E(pg,"Object.values(S.people).some(p=>p.pending&&p.name==='Shelly')"))

@@ -1,4 +1,4 @@
-/* Family Points Hub — push core logic.
+/* PointHouse — push core logic.
    Pure functions, no Workers-only or Node-only APIs except Web Crypto + fetch,
    both of which exist in Cloudflare Workers and in Node 19+. This file runs
    unmodified in the real Worker (worker.js) and in the local test harness
@@ -96,7 +96,7 @@ async function encryptPayload(plaintextObj, subKeys) {
 
 async function sendPush(sub, vapid, count) {
   const body = await encryptPayload(
-    { title: 'Family Points Hub', body: count === 1 ? 'Something is coming up — open to see what.' : `${count} things are coming up — open to see what.`, tag: 'fph-due' },
+    { title: 'PointHouse', body: count === 1 ? 'Something is coming up — open to see what.' : `${count} things are coming up — open to see what.`, tag: 'fph-due' },
     sub.keys
   );
   const auth = await vapidAuthHeader(sub.endpoint, vapid.publicKey, vapid.privateD);
