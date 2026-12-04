@@ -10,7 +10,7 @@ async def main():
         await pg.goto('http://localhost:8766/index.html')
         await pg.evaluate("""()=>localStorage.setItem('fph.v2',JSON.stringify({schema:3,people:{ocr1:{id:'ocr1',local:true,name:'O',cards:[{id:'csp'}],bal:[],created:1}}}))"""); await pg.reload(); await pg.wait_for_timeout(300)
         await pg.click('[data-t=trips]'); await pg.click('#view [data-act=easyimport]'); await pg.wait_for_timeout(200)
-        await pg.set_input_files('#ocr-f','/tmp/shot.png')
+        await pg.set_input_files('#smart-f','/tmp/shot.png')
         for i in range(60):
             await pg.wait_for_timeout(1000); t=await pg.inner_text('#sheetIn')
             if '45' in t and 'Reading' not in t: break
