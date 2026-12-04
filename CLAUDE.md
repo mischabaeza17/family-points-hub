@@ -1,6 +1,6 @@
 # PointHouse (formerly Family Points Hub): how to change and deploy it
 
-Owner: Miguel (not a coder). He approves changes by opening the **email GitHub sends him when a PR is opened** and tapping **Merge** from that notification page. Do not tell him to open the GitHub app — he prefers to merge from email. Keep every step below. Don't ask him to run commands.
+Owner: Miguel (not a coder). He approves changes **in chat**: once a PR is open, he says "merge" and Claude merges it through the GitHub REST API. GitHub does not email him about PRs, because they are opened under his own account and GitHub doesn't notify people about their own actions. Don't tell him to look for an email or open the GitHub app. Keep every step below. Don't ask him to run commands.
 
 ## What updates itself (no deploy)
 - `feed.json` is refreshed every Sunday by the scheduled task "Family Points Hub weekly refresh". It can change deals, news, point values (`vals`), fees, transfer partners, referral amounts (`refs`), **add or update cards** (`cards`), **add expert tips** (`tips`) and **replace a card's statement credits** (`credits`: `{cardId: [[key, label, amount, m|q|h|y|cm]]}`; an empty list removes them). The app validates every item and drops anything malformed.
@@ -15,7 +15,7 @@ Owner: Miguel (not a coder). He approves changes by opening the **email GitHub s
    - `git checkout -b fix/<short-name>`, commit `src/hub.html`, `index.html` and `app.js` together, then push the branch.
    - Open the PR through REST: `gh api repos/mischabaeza17/family-points-hub/pulls -f title='…' -f head='fix/<short-name>' -f base='main' -f body='…'`.
    - The PR body has three parts: what changes for the family (plain English), what was tested, and any risk.
-   - Tell Miguel: "Check your email from GitHub, tap the PR link, tap Merge." GitHub Pages deploys about a minute after he merges.
+   - Tell Miguel the PR is ready and ask him to say "merge". When he does, merge it: `gh api -X PUT repos/mischabaeza17/family-points-hub/pulls/<n>/merge -f merge_method=merge -f sha=<head sha>`. GitHub Pages deploys about a minute later; check that the live `app.js?v=` matches `APP_VERSION`.
    - Push straight to `main` only if Miguel explicitly says "deploy now".
 6. After merge, republish the Claude artifact copy (slug `ff8b858a-c68e-4945-a7de-5a2dea5382a0`) with `src/hub.html` as `index.html`.
 7. Bump `APP_VERSION` and update `WHATSNEW` in `src/hub.html` for anything a family member would notice.
