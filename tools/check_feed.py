@@ -69,8 +69,16 @@ for i, t in enumerate(f.get("tips", [])):
     if t.get("cur") and t["cur"] not in PROGRAMS: bad(w, "cur must be a program key")
     if t.get("until") and not DATE.match(str(t["until"])): bad(w, "until must be YYYY-MM-DD")
 
+for cid, L in (f.get("credits") or {}).items():
+    w = f"credits.{cid}"
+    if not re.match(r"^[a-z0-9]{2,12}$", str(cid)) or not isinstance(L, list): bad(w, "card id + list of [key, label, amount, cadence]"); continue
+    for j, x in enumerate(L):
+        ok = isinstance(x, list) and len(x) >= 4 and isinstance(x[0], str) and re.match(r"^[a-z0-9]{1,12}$", x[0]) and isinstance(x[1], str) and x[1].strip() and isinstance(x[2], (int, float)) and 0 < x[2] <= 2000 and x[3] in ("m", "q", "h", "y", "cm")
+        if not ok: bad(f"{w}[{j}]", "must be [key, label, amount 0–2000, m|q|h|y|cm]")
+        elif "<" in x[1] or ">" in x[1]: bad(f"{w}[{j}]", "label can't contain < or >")
+
 if problems:
     print("feed.json has problems (the app would drop these items):")
     print("\n".join("  - " + p for p in problems))
     sys.exit(1)
-print(f"feed.json OK — {len(f.get('deals', []))} deals, {len(f.get('news', []))} news, {len(f.get('cards', []))} card updates, {len(f.get('tips', []))} tips")
+print(f"feed.json OK — {len(f.get('deals', []))} deals, {len(f.get('news', []))} news, {len(f.get('cards', []))} card updates, {len(f.get('tips', []))} tips, {len(f.get('credits') or {})} credit lists")
