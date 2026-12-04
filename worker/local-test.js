@@ -103,7 +103,7 @@ async function main() {
   assert.ok(headers.Authorization.startsWith('vapid t='), 'VAPID auth header present');
   assert.strictEqual(headers['Content-Encoding'], 'aes128gcm');
   const decoded = await decryptPayload(new Uint8Array(body), uaKeyPair.privateKey, uaPublicRaw, authSecret);
-  assert.strictEqual(decoded.title, 'Family Points Hub');
+  assert.strictEqual(decoded.title, 'PointHouse');
   assert.ok(decoded.body.includes('3 things'), 'count reflected in generic body text: ' + decoded.body);
   assert.ok(!JSON.stringify(decoded).match(/card|balance|\$|amex|chase|name/i), 'payload must stay generic, no personal/financial detail');
   console.log('✓ push payload decrypts correctly and contains no personal/financial detail:', decoded);

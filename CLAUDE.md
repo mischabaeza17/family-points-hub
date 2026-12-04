@@ -1,4 +1,4 @@
-# Family Points Hub: how to change and deploy it
+# PointHouse (formerly Family Points Hub): how to change and deploy it
 
 Owner: Miguel (not a coder). He approves changes by opening the **email GitHub sends him when a PR is opened** and tapping **Merge** from that notification page. Do not tell him to open the GitHub app — he prefers to merge from email. Keep every step below. Don't ask him to run commands.
 

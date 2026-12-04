@@ -1,4 +1,4 @@
-const C='fph-v7',SH='fph-share',LIB='fph-lib';
+const C='fph-v8',SH='fph-share',LIB='fph-lib';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','app.js','manifest.json','icon-192.png']).catch(()=>{})))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==SH&&k!==LIB).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 /* Android share sheet: screenshots, statement PDFs or a family link shared into the installed app */
@@ -9,8 +9,8 @@ async function takeShare(req){const fd=await req.formData();const c=await caches
   return Response.redirect(new URL('./#shared',self.registration.scope).href,303)}
 /* Push: payload is always a fixed generic message (never a balance, card, or amount —
    see worker/push-core.js). Tapping it opens/focuses the app on the Today tab. */
-self.addEventListener('push',e=>{let data={title:'Family Points Hub',body:'Something is coming up — open to see what.'};
-  try{if(e.data)data=Object.assign(data,e.data.json())}catch(err){}
+self.addEventListener('push',e=>{let data={title:'PointHouse',body:'Something is coming up — open to see what.'};
+  try{if(e.data)data=Object.assign(data,e.data.json())}catch(err){}data.title='PointHouse';
   e.waitUntil(self.registration.showNotification(data.title,{body:data.body,tag:data.tag||'fph-due',icon:'icon-192.png',badge:'icon-192.png',data:{url:'./#today'}}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const url=new URL(e.notification.data?.url||'./#today',self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs)if('focus' in c){c.navigate(url).catch(()=>{});return c.focus()}return self.clients.openWindow(url)}))});
