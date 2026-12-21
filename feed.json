@@ -1,56 +1,328 @@
 {
- "updated": "2026-12-03",
+ "cards": [
+  {
+   "bank": "Chase",
+   "cur": "CASH",
+   "fee": 0,
+   "id": "pvisa",
+   "n": "Amazon Prime Visa (Chase)",
+   "note": "5% back at Amazon, Amazon Fresh, Whole Foods and Chase Travel with Prime; 2% restaurants, gas and commuting.",
+   "perks": [],
+   "r": {
+    "dining": 2,
+    "gas": 2,
+    "other": 1
+   }
+  },
+  {
+   "bank": "Bilt",
+   "cur": "BILT",
+   "fee": 95,
+   "id": "bilto",
+   "n": "Bilt Obsidian Card",
+   "note": "3x on dining or groceries (you choose). Change your Bilt Cash setting before your 2027 anniversary to keep 4% Bilt Cash.",
+   "perks": [
+    [
+     "$100/yr hotel credit (turns into Bilt Cash in 2027)",
+     100
+    ],
+    [
+     "Points on rent or mortgage",
+     40
+    ]
+   ],
+   "r": {
+    "dining": 3,
+    "other": 1,
+    "travel": 2
+   }
+  },
+  {
+   "bank": "Bilt",
+   "cur": "BILT",
+   "fee": 495,
+   "id": "biltp",
+   "n": "Bilt Palladium Card",
+   "note": "Change your Bilt Cash setting before your 2027 anniversary to keep 4% Bilt Cash.",
+   "perks": [
+    [
+     "Priority Pass lounges",
+     200
+    ],
+    [
+     "Hotel credit and Bilt Cash (becomes $600 Bilt Cash in 2027)",
+     300
+    ],
+    [
+     "Points on rent or mortgage",
+     40
+    ]
+   ],
+   "r": {
+    "other": 2
+   }
+  },
+  {
+   "id": "cstrata",
+   "n": "Citi Strata Card",
+   "bank": "Citi",
+   "cur": "TY",
+   "fee": 0,
+   "r": {
+    "grocery": 3,
+    "gas": 3,
+    "dining": 2,
+    "other": 1
+   },
+   "perks": [],
+   "note": "No annual fee. 5x on hotels, rental cars and attractions booked at cititravel.com, 3x supermarkets and gas, 3x one self-pick category each quarter, 2x restaurants. Points transfer to airlines at a reduced rate (about 1,000 points to 700 miles) unless you also hold a Strata Premier or Elite."
+  }
+ ],
+ "credits": {
+  "amxbp": [
+   [
+    "hilton",
+    "Hilton hotel purchases",
+    50,
+    "q"
+   ],
+   [
+    "hotel",
+    "Hotel credit (prepaid; 2+ nights starting 2027)",
+    300,
+    "h"
+   ],
+   [
+    "air",
+    "Airline fee credit (your chosen airline)",
+    200,
+    "y"
+   ],
+   [
+    "clear",
+    "CLEAR+ membership",
+    219,
+    "y"
+   ],
+   [
+    "dell",
+    "Dell purchases",
+    150,
+    "y"
+   ],
+   [
+    "chatgpt",
+    "ChatGPT Business",
+    300,
+    "y"
+   ],
+   [
+    "adobe",
+    "Adobe (only after $600 Adobe spend)",
+    250,
+    "y"
+   ],
+   [
+    "indeed",
+    "Indeed hiring",
+    90,
+    "q"
+   ],
+   [
+    "wireless",
+    "Wireless phone bill",
+    10,
+    "m"
+   ],
+   [
+    "zo",
+    "ZO membership (event space or dining)",
+    500,
+    "y"
+   ]
+  ],
+  "amxp": [
+   [
+    "hotel",
+    "Hotel credit (prepaid; 2+ nights starting 2027)",
+    300,
+    "h"
+   ],
+   [
+    "resy",
+    "Resy restaurants",
+    100,
+    "q"
+   ],
+   [
+    "ent",
+    "Digital entertainment",
+    25,
+    "m"
+   ],
+   [
+    "uber",
+    "Uber Cash (+$20 in December)",
+    15,
+    "m"
+   ],
+   [
+    "lulu",
+    "lululemon",
+    75,
+    "q"
+   ],
+   [
+    "wmt",
+    "Walmart+ membership",
+    12.95,
+    "m"
+   ],
+   [
+    "air",
+    "Airline fee credit (your chosen airline)",
+    200,
+    "y"
+   ],
+   [
+    "clear",
+    "CLEAR+ membership",
+    219,
+    "y"
+   ],
+   [
+    "uone",
+    "Uber One membership",
+    120,
+    "y"
+   ],
+   [
+    "oura",
+    "Oura Ring purchase",
+    200,
+    "y"
+   ]
+  ],
+  "cse": [
+   [
+    "hotel",
+    "$300 off a 2+ night hotel booked at cititravel.com",
+    300,
+    "y"
+   ],
+   [
+    "splurge",
+    "Splurge credit (pick up to 2 listed stores)",
+    200,
+    "y"
+   ],
+   [
+    "black",
+    "Blacklane car rides",
+    100,
+    "h"
+   ]
+  ],
+  "csr": [
+   [
+    "travel",
+    "Travel credit",
+    300,
+    "cm"
+   ],
+   [
+    "edit",
+    "The Edit hotel credit (prepaid, 2+ nights)",
+    500,
+    "y"
+   ],
+   [
+    "dine",
+    "Exclusive Tables dining",
+    150,
+    "h"
+   ],
+   [
+    "stub",
+    "StubHub / viagogo",
+    150,
+    "h"
+   ],
+   [
+    "lyft",
+    "Lyft rides",
+    10,
+    "m"
+   ],
+   [
+    "pelo",
+    "Peloton membership (activate first)",
+    10,
+    "m"
+   ]
+  ],
+  "dlg": [
+   [
+    "ride",
+    "Rideshare (starts after first renewal; enroll)",
+    10,
+    "m"
+   ],
+   [
+    "stays",
+    "Delta Stays hotel or rental booking",
+    100,
+    "y"
+   ]
+  ],
+  "hasp": [
+   [
+    "resort",
+    "Hilton Resorts credit",
+    200,
+    "h"
+   ],
+   [
+    "air",
+    "Flight credit",
+    50,
+    "q"
+   ],
+   [
+    "clear",
+    "CLEAR+ membership",
+    219,
+    "y"
+   ]
+  ],
+  "hyb": [
+   [
+    "hyatt",
+    "Hyatt credits (two $50, on Hyatt charges of $50+)",
+    100,
+    "cm"
+   ]
+  ],
+  "mbrill": [
+   [
+    "dine",
+    "Restaurant dining",
+    25,
+    "m"
+   ]
+  ]
+ },
  "deals": [
   {
-   "b": 80,
-   "catch": "Ends tomorrow. IHG points run about 0.69 cents at the average, as low as 0.55 at the floor — even with the +80% bonus (~1.24 cents per Chase point), that still trails Chase's own ~2.1 cent benchmark. Transfers can't be undone.",
-   "e": "2026-12-03",
-   "f": "UR",
-   "post": "Not published; check that 80% shows on the transfer screen before you confirm.",
-   "t": "IHG",
-   "url": "https://www.doctorofcredit.com/chase-ultimate-rewards-80-transfer-bonus-to-ihg-11-8-5/",
-   "who": "Chase Ultimate Rewards cardholders; the sources list no card limits."
-  },
-  {
+   "f": "MR",
+   "t": "HH",
    "b": 30,
-   "catch": "Ends tomorrow. Wyndham runs as low as 0.55 cents at the floor, averaging about 1.1 cents on sweet-spot bookings (Wyndham/Baymont/Days Inn properties at the lowest redemption tier). Only transfer for a stay you've already priced — transfers can't be undone.",
-   "e": "2026-12-03",
-   "f": "UR",
-   "post": "Not published; check that 30% shows on the transfer screen before you confirm.",
-   "t": "WYN",
-   "url": "https://thepointsparty.com/articles/chase-transfer-bonuses-avios-ihg-wyndham-november-2026",
-   "who": "Chase Ultimate Rewards cardholders; the sources list no card limits."
-  },
-  {
-   "b": 35,
-   "catch": "Marriott points are worth only about 0.7 cents, less than the Amex points you'd spend, and one report says only some members are targeted, so confirm 35% shows before you transfer.",
-   "e": "2026-12-10",
-   "f": "MR",
-   "post": "Not published; price the stay first, then transfer.",
-   "t": "MAR",
-   "url": "https://www.doctorofcredit.com/american-express-transfer-bonus-35-to-marriott-11-35-2/",
-   "who": "Amex Membership Rewards members; one report says only some members get the offer."
-  },
-  {
-   "b": 15,
-   "catch": "Qatar's rules about who you can book for can limit family bookings, so check that your travelers can be booked before moving miles.",
-   "e": "2026-12-14",
-   "f": "C1",
-   "note": "1,000-mile minimum",
-   "post": "Not published; check the transfer screen.",
-   "t": "Qatar Privilege Club",
-   "url": "https://www.point.me/insights/current-transfer-bonuses/",
-   "who": "Capital One miles cardholders; no other limits listed."
-  },
-  {
-   "b": 10,
-   "catch": "Only 10%, so it's not worth moving points unless you've already found a LifeMiles award; transfers are final.",
-   "e": "2026-12-16",
-   "f": "MR",
-   "post": "Not published; check the transfer screen.",
-   "t": "Avianca LifeMiles",
-   "url": "https://awardwallet.com/news/credit-card-transfer-bonuses/",
-   "who": "U.S.-based Amex Membership Rewards members; no minimum listed."
+   "e": "2026-12-31",
+   "note": "Every 1,000 Amex points becomes 2,600 Hilton points (the normal rate is 1,000 to 2,000). May be targeted: check your own transfer screen.",
+   "catch": "Hilton points are worth far less than Amex points (about 0.4 cents vs 2 cents each), so even with the bonus you give up value; only top up a Hilton stay you've already priced.",
+   "who": "Amex Membership Rewards members; reportedly targeted, so it only counts if your transfer screen shows the bonus.",
+   "post": "About 24 hours; transfers can't be moved back.",
+   "url": "https://thepointsparty.com/articles/amex-hilton-transfer-bonus-december-2026"
   },
   {
    "b": 40,
@@ -73,9 +345,182 @@
    "t": "AC",
    "url": "https://aircanada.com/us/en/aco/home/aeroplan/credit-cards/chase/chase10-faq.html",
    "who": "Primary holder of a Chase Aeroplan card with the card linked to the Aeroplan number."
+  },
+  {
+   "b": 30,
+   "catch": "Even with the bonus you get less than one mile per point (1,000 becomes 975). If anyone in the family has a Citi Strata Premier, Strata Elite or Prestige, Citi moves points to Copa at 1,000 for 1,000 all year, which beats this.",
+   "e": "2026-12-31",
+   "f": "C1",
+   "note": "1,000-mile minimum; ends 11:59 pm ET",
+   "post": "Not published; check the transfer screen.",
+   "t": "Copa ConnectMiles",
+   "url": "https://frequentmiler.com/copa-added-as-new-capital-one-transfer-partner-21-5-30-launch-transfer-bonus",
+   "who": "Capital One miles cardholders; no limits listed."
   }
  ],
+ "fees": {
+  "aa": 150,
+  "amtk": 99,
+  "amxg": 325,
+  "amxp": 895,
+  "asc": 95,
+  "asum": 395,
+  "b6": 99,
+  "bce": 0,
+  "bcp": 95,
+  "bilt": 0,
+  "biltb": 0,
+  "bilto": 95,
+  "biltp": 495,
+  "boa": 0,
+  "ccc": 0,
+  "cdc": 0,
+  "cff": 0,
+  "cfu": 0,
+  "costco": 0,
+  "csp": 95,
+  "csprem": 95,
+  "csr": 795,
+  "dlg": 150,
+  "dlp": 350,
+  "hasp": 550,
+  "hh": 0,
+  "hsur": 150,
+  "hy": 95,
+  "ihg": 99,
+  "mb": 95,
+  "savor": 0,
+  "ua": 150,
+  "v": 95,
+  "vx": 395,
+  "wfa": 0,
+  "wn": 99,
+  "cstrata": 0
+ },
  "news": [
+  {
+   "d": "2026-12-20",
+   "k": "rule",
+   "t": "Delta Medallions lose lounge access on Schengen-only Air France/KLM trips",
+   "b": "Delta Gold, Platinum and Diamond Medallions no longer get lounge access when an Air France or KLM itinerary stays entirely within Europe's Schengen area. Trips that continue beyond it still count.",
+   "do": "Nothing to do unless you plan Europe-only Air France or KLM flights.",
+   "url": "https://onemileatatime.com/news/delta-elites-lose-lounge-access-europe-air-france-klm/",
+   "tags": [
+    "air:DL"
+   ]
+  },
+  {
+   "d": "2026-12-18",
+   "k": "rule",
+   "t": "Alaska Atmos blocks American award seats on some New York routes",
+   "b": "Atmos Rewards now shows no American award seats between Miami or Dallas and New York LaGuardia/JFK (Newark still works). A forum post says more routes may follow next month; that part is unconfirmed.",
+   "do": "Book American flights with AAdvantage or British Airways Avios instead; check before transferring.",
+   "url": "https://onemileatatime.com/news/alaska-atmos-rewards-blocks-american-award-seats/",
+   "tags": [
+    "air:AS"
+   ]
+  },
+  {
+   "d": "2026-12-17",
+   "k": "rule",
+   "t": "American raises 2027 elite goals and adds a Silverbird tier",
+   "b": "Platinum needs 80,000 points (was 75,000), Platinum Pro 140,000 and Executive Platinum 225,000; Gold stays 40,000. A new Silverbird tier starts May 4, 2027 for 10,000 points or any AA Citi card. Million Miler rewards become pick-one choices. Also from January 2027, oneworld lounges want your frequent flyer number on the booking so it prints on your boarding pass; showing a status card alone won't get you in.",
+   "do": "Only matters if you're chasing Platinum or higher; check your 2027 target.",
+   "url": "https://frequentmiler.com/american-aadvantage-to-raise-elite-status-qualification-thresholds-and-add-new-silverbird-tier/",
+   "tags": [
+    "air:AA"
+   ]
+  },
+  {
+   "d": "2026-12-17",
+   "k": "deal",
+   "t": "World of Hyatt card: free-nights offer ended; now up to 45,000 points",
+   "b": "The 4-free-nights offer expired Dec 17. The current one is 30,000 points after $3,000 spend in 3 months, plus up to 15,000 more on the first $15,000 spent. $95 fee; Chase's 5/24 rule applies. A blog calls it a lower offer than usual.",
+   "do": "Skip unless you'll use Hyatt soon; better offers often come back.",
+   "url": "https://frequentmiler.com/world-of-hyatt-card-welcome-offer-up-to-45k-bonus-points/",
+   "tags": [
+    "hot:HY"
+   ]
+  },
+  {
+   "d": "2026-12-15",
+   "k": "free",
+   "t": "Link DoorDash to AAdvantage and earn miles on deliveries",
+   "b": "Delivery orders of $20 or more (after discounts, taxes, fees and tips) earn 1 AAdvantage mile and 1 Loyalty Point per eligible dollar, with no cap. Pickup doesn't count. New DoorDash customers get 2,000 bonus miles on a first qualifying delivery.",
+   "do": "Link your AAdvantage number in the DoorDash app before your next delivery order.",
+   "url": "https://viewfromthewing.com/american-airlines-offers-2000-miles-to-try-doordash-plus-elite-status-credit-for-deliveries/",
+   "tags": [
+    "air:AA"
+   ]
+  },
+  {
+   "b": "Add the offer to your Amex card first, then transfer at delta.com and pay with that same card. Credit is capped at $330 and it ends Dec 31. The receiving account must be 10+ days old with at least one mile earned. Some non-Delta cards don't show the offer.",
+   "d": "2026-12-10",
+   "do": "Check Amex Offers if you want to move Delta miles to a family member.",
+   "k": "free",
+   "t": "Amex Offer: move up to 30,000 Delta miles to family with fees credited",
+   "tags": [
+    "air:DL"
+   ],
+   "url": "https://frequentmiler.com/transfer-up-to-30000-skymiles-for-free-with-delta-amex-offer/"
+  },
+  {
+   "b": "Frequent Miler reports transfers are 1:1 and usually instant, but Bilt's own partner page didn't list Lufthansa yet. Award tickets often carry high surcharges, and the miles expire after 36 months without elite status or its card.",
+   "d": "2026-12-10",
+   "do": "Check the transfer screen in the Bilt app first, and price the award, including fees, before moving points.",
+   "k": "rule",
+   "t": "Bilt points now transfer to Lufthansa Miles & More",
+   "tags": [
+    "cur:BILT"
+   ],
+   "url": "https://frequentmiler.com/bilt-adds-lufthansa-miles-more-as-its-latest-bilt-transfer-partner/"
+  },
+  {
+   "b": "Lowest-level business seats to Europe and many other places now cost more miles for flights within 30 days of departure. Flights 31 or more days out still showed the old prices.",
+   "d": "2026-12-08",
+   "do": "For business-class awards, book more than 30 days ahead.",
+   "k": "rule",
+   "t": "United raised business-class award prices for close-in trips",
+   "tags": [
+    "air:UA"
+   ],
+   "url": "https://frequentmiler.com/united-increases-saver-award-pricing-across-many-destinations/"
+  },
+  {
+   "b": "From Jan 7, you won't earn a referral bonus for referring someone who already has any Chase Sapphire card. Only brand-new Sapphire cardholders will count.",
+   "d": "2026-12-07",
+   "do": "If a family member with one Sapphire plans to add the other by referral, check before Jan 7.",
+   "k": "rule",
+   "t": "Sapphire referral bonuses get stricter Jan 7, 2027",
+   "tags": [
+    "card:csp",
+    "card:csr"
+   ],
+   "url": "https://frequentmiler.com/chase-adding-referral-restrictions-to-sapphire-cards-from-1-7-27/"
+  },
+  {
+   "b": "Both cards now list a $219 yearly CLEAR+ credit (it was $209). The Platinum also lists a new $200 yearly Oura Ring credit, which only helps if you'd buy one anyway.",
+   "d": "2026-12-06",
+   "do": "Nothing to do unless you use CLEAR+; your Card credits list is updated.",
+   "k": "fee",
+   "t": "Amex Platinum and Hilton Aspire: CLEAR+ credit is now $219",
+   "tags": [
+    "card:amxp",
+    "card:hasp"
+   ],
+   "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+  },
+  {
+   "b": "Guests you pay for at Priority Pass lounges go from $35 to $38 per person per visit. The main cardholder's own visits stay free.",
+   "d": "2026-12-03",
+   "do": "Count guest fees before taking the family into a lounge.",
+   "k": "fee",
+   "t": "Venture X: paid Priority Pass guest visits rise to $38 on Jan 6, 2027",
+   "tags": [
+    "card:vx"
+   ],
+   "url": "https://upgradedpoints.com/news/capital-one-venture-x-priority-pass-guests-fee-increase/"
+  },
   {
    "b": "From Jan 1, 2027 the pass comes with Platinum status (140,000 tier points or 100 flights a year), and card welcome, referral and bonus-category points stop counting. Southwest cards will earn 1 tier point per $1 spent. Passes earned in 2026 stay valid through Dec 31, 2027.",
    "d": "2026-12-02",
@@ -89,27 +534,59 @@
    "url": "https://www.doctorofcredit.com/southwest-companion-pass-no-longer-earned-with-signup-bonus-points-starts-2027/"
   },
   {
+   "b": "BA lets up to seven people (kids included) pool Avios in one household account. BA no longer enforces the same-address rule (though some of its older T&C pages still reference it, so you may still see the question during setup). Members must stay at least six months.",
    "d": "2026-11-30",
+   "do": "If two or more of you collect Avios, the head of household can set this up free on ba.com.",
    "k": "rule",
    "t": "British Airways Household Account: pool Avios with up to 7 people",
-   "b": "BA lets up to seven people (kids included) pool Avios in one household account. BA no longer enforces the same-address rule (though some of its older T&C pages still reference it, so you may still see the question during setup). Members must stay at least six months.",
-   "do": "If two or more of you collect Avios, the head of household can set this up free on ba.com.",
-   "url": "https://www.britishairways.com/content/the-british-airways-club/about-the-club/household-accounts",
    "tags": [
     "air:AVIOS"
+   ],
+   "url": "https://www.britishairways.com/content/the-british-airways-club/about-the-club/household-accounts"
+  },
+  {
+   "b": "One travel blog says Air Canada told it points now expire after 36 months with no earning or redeeming, starting for existing members at the end of January 2027. Air Canada's own help page still shows older text.",
+   "d": "2026-11-29",
+   "do": "Nothing to do if you earn or spend Aeroplan points at least every couple of years.",
+   "k": "rule",
+   "t": "Aeroplan reportedly doubles its inactivity window to 36 months",
+   "tags": [
+    "air:AC"
+   ],
+   "url": "https://viewfromthewing.com/air-canada-aeroplan-doubles-its-points-expiration-window-no-one-loses-points-to-inactivity-before-late-2029/"
+  },
+  {
+   "d": "2026-11-25",
+   "k": "rule",
+   "t": "Cathay Asia Miles partner awards cost up to 20% more from Jan 5, 2027",
+   "b": "Some partner flights booked with Asia Miles rise (for example economy 10,000 to 12,000, long-haul first class up 20%). Tickets issued before 11 a.m. Eastern on Jan 4, 2027 keep the old price. Chase now transfers to Cathay 1:1.",
+   "do": "Only matters if you plan a partner award using Asia Miles; book by Jan 4 to lock today's price.",
+   "url": "https://viewfromthewing.com/cathay-pacific-asia-miles-announces-partner-award-devaluation-starting-january-5/",
+   "tags": [
+    "cur:UR"
    ]
   },
   {
-   "b": "Both bonuses are still live, but the Marriott one is weak value and Virgin awards can carry big taxes. Transfers are one-way.",
-   "d": "2026-11-23",
-   "do": "Only transfer when you have a specific booking priced.",
-   "k": "deal",
-   "t": "Amex \u2192 Marriott +35% through Dec 10; Chase \u2192 Virgin Atlantic +40% through Dec 30",
+   "d": "2026-11-18",
+   "k": "rule",
+   "t": "Hyatt 2027: award and milestone changes start Jan 1",
+   "b": "Award certificates will all be valid 365 days after they're issued (some get longer, some shorter). Milestone rewards become pick-one choices, and members can mix points, cash and awards by night.",
+   "do": "Use any older Hyatt certificates before they expire.",
+   "url": "https://www.insideflyer.com/posts/hyatt-sets-loyalty-program-changes-for-2027/",
    "tags": [
-    "cur:MR",
+    "hot:HY"
+   ]
+  },
+  {
+   "b": "Sapphire Reserve, Sapphire Preferred and Ink Business Preferred points can move to Asia Miles or Qantas points 1:1. Cathay premium seats from North America are scarce, and Qantas's multi-airline award needs two other Oneworld airlines.",
+   "d": "2026-11-18",
+   "do": "Nothing to do; check award space before transferring.",
+   "k": "rule",
+   "t": "Chase adds Cathay Pacific and Qantas as 1:1 transfer partners",
+   "tags": [
     "cur:UR"
    ],
-   "url": "https://awardwallet.com/news/credit-card-transfer-bonuses/"
+   "url": "https://thepointsguy.com/news/chase-cathay-pacific-qantas-transfer-partners"
   },
   {
    "b": "Linking SkyMiles and World of Hyatt is free for any member. Delta Medallions earn 1 mile per $1 at Hyatt, and Hyatt members earn on Delta premium-cabin flights only. Delta awards arrive as Hyatt milestone choices on Jan 1, 2027.",
@@ -124,6 +601,18 @@
    "url": "https://news.delta.com/delta-and-hyatt-launch-new-benefits-and-experiences-skymilesr-and-world-hyatt-members"
   },
   {
+   "d": "2026-11-15",
+   "k": "rule",
+   "t": "American–Hyatt link ends: Hyatt members earn AAdvantage awards only through Dec 31",
+   "b": "World of Hyatt members who linked by Nov 15 can earn AAdvantage rewards through Milestone Rewards only through Dec 31, 2026. AAdvantage members keep earning Hyatt awards through Feb 28, 2027, and awards already earned stay yours.",
+   "do": "If you're close to a Hyatt milestone, finish it by Dec 31.",
+   "url": "https://news.aa.com/news/news-details/2026/Update-on-American-and-Hyatt-relationship-AADV-09/",
+   "tags": [
+    "air:AA",
+    "hot:HY"
+   ]
+  },
+  {
    "b": "The fee goes from $99 to $150 at your first renewal after that date, with new credits (inflight, Global Entry/TSA, Walmart+). The old 25% inflight discount ends, and the bigger flight discount needs $20,000 of spend.",
    "d": "2026-10-28",
    "do": "Before renewal, decide if the credits are worth $150, or ask Citi about a no-fee switch.",
@@ -136,15 +625,40 @@
    "url": "https://www.consumeraffairs.com/news/american-airlines-is-raising-credit-card-fees-by-52-but-adding-new-perks-102826.html"
   },
   {
-   "b": "Up to six sends and six receives a year (one each per month), capped at 525,000 points a year each way. Accounts must be at least 60 days old, and Hyatt can reverse transfers it finds suspicious.",
-   "d": "2026-10-15",
-   "do": "Nothing to do",
-   "k": "rule",
-   "t": "Hyatt points can now be shared online",
+   "b": "To keep earning 4% Bilt Cash, change the setting before your card anniversary (some sites say Dec 31, so sooner is safer). Otherwise you move to rent and mortgage points only, with no switching back. Hotel credits also turn into Bilt Cash at the anniversary.",
+   "d": "2026-10-27",
+   "do": "Open the Bilt app before Dec 31 and pick the option you want.",
+   "k": "fee",
+   "t": "Bilt Obsidian and Palladium: act before your 2027 card anniversary",
    "tags": [
-    "hot:HY"
+    "card:bilto",
+    "card:biltp"
    ],
-   "url": "https://frequentmiler.com/awesome-news-hyatt-points-transfers-can-be-done-online/"
+   "url": "https://newsroom.biltrewards.com/2027-bilt-program-updates"
+  },
+  {
+   "b": "Fine Hotels + Resorts bookings will need at least two nights to earn the up-to-$300 half-year credit (Hotel Collection already does). The credit follows the date you're charged, not the date you stay.",
+   "d": "2026-10-22",
+   "do": "If you want a one-night stay, prepay it by Dec 31 and confirm the credit posts.",
+   "k": "fee",
+   "t": "Amex Platinum hotel credit needs 2 nights starting Jan 1, 2027",
+   "tags": [
+    "card:amxp",
+    "card:amxbp"
+   ],
+   "url": "https://viewfromthewing.com/amex-confirms-platinums-300-hotel-credit-will-require-2-nights-starting-january-1-adds-airbnb-luxe-option/"
+  },
+  {
+   "d": "2026-10-01",
+   "k": "rule",
+   "t": "Bilt to Hyatt transfers drop to 4:3 on Jan 1, 2027",
+   "b": "Today 1,000 Bilt points become 1,000 Hyatt points. From Jan 1 every Bilt member gets 750 instead, whatever card they hold.",
+   "do": "If you plan a Hyatt stay, transfer Bilt points before Dec 31 (only after the room is priced).",
+   "url": "https://onemileatatime.com/news/bilt-devalues-world-of-hyatt-points-transfers/",
+   "tags": [
+    "cur:BILT",
+    "hot:HY"
+   ]
   },
   {
    "b": "New credits (dining and a $100 airline credit) come with it, but Platinum now needs $15,000 spend, and the no-fee card's free fourth night needs $5,000 spend. The Business card goes to $200.",
@@ -159,147 +673,18 @@
    "url": "https://onemileatatime.com/news/ihg-chase-credit-card-changes/"
   },
   {
+   "b": "Since Oct 1, 2026 every Sapphire Preferred and Ink Business Preferred cardholder transfers Chase points to Hyatt at 4:3 (1,000 → 750). Sapphire Reserve keeps 1:1. The card also earns 3x at gas stations now.",
    "d": "2026-10-01",
+   "do": "If someone in your household has Sapphire Reserve, combine Chase points to them before a Hyatt transfer. Otherwise compare Hyatt with other partners first.",
    "k": "rule",
    "t": "Sapphire Preferred: Hyatt transfers now 4:3, anniversary bonus gone",
-   "b": "Since Oct 1, 2026 every Sapphire Preferred and Ink Business Preferred cardholder transfers Chase points to Hyatt at 4:3 (1,000 \u2192 750). Sapphire Reserve keeps 1:1. The card also earns 3x at gas stations now.",
-   "do": "If someone in your household has Sapphire Reserve, combine Chase points to them before a Hyatt transfer. Otherwise compare Hyatt with other partners first.",
-   "url": "https://www.nerdwallet.com/travel/news/chase-sapphire-preferred-hyatt-transfer-changes",
    "tags": [
     "card:csp",
     "hot:HY"
-   ]
-  },
-  {
-   "b": "Hyatt members who linked by Nov 15 can still earn AAdvantage awards through Dec 31, 2026; AAdvantage members keep earning Hyatt awards until Feb 28, 2027. You can still earn 500 miles instead of Hyatt points per stay.",
-   "d": "2026-09-09",
-   "do": "Pick any AAdvantage milestone awards before Dec 31 if you're a Hyatt member.",
-   "k": "rule",
-   "t": "American\u2013Hyatt partnership ends",
-   "tags": [
-    "air:AA",
-    "hot:HY"
    ],
-   "url": "https://newsroom.hyatt.com/AirlineUpdate"
-  },
-  {
-   "d": "2026-06-01",
-   "k": "fee",
-   "t": "Premium card fees: Sapphire Reserve $795, Amex Platinum $895, Venture X $395",
-   "b": "Sapphire Preferred stays $95 and its hotel credit doubled to $100 in June 2026.",
-   "tags": [
-    "card:csr",
-    "card:amxp",
-    "card:vx",
-    "card:csp"
-   ]
-  },
-  {
-   "d": "2026-02-07",
-   "k": "rule",
-   "t": "Bilt now has three cards: Blue, Obsidian and Palladium",
-   "b": "The old Bilt Mastercard was replaced by the no-fee Blue, the $95 Obsidian (3x dining or groceries) and the $495 Palladium (2x everywhere, lounges). You can hold only one Bilt card.",
-   "do": "If you had the old Bilt card, check which new card it moved to and update it in Wallet.",
-   "url": "https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview",
-   "tags": [
-    "card:bilt"
-   ]
-  },
-  {
-   "d": "2026-02-01",
-   "k": "fee",
-   "t": "Venture X lounge guests now cost money",
-   "b": "Since Feb 1, 2026: $45 per adult / $25 per child at Capital One Lounges, $35 at Priority Pass; authorized users pay $125/yr for lounge access.",
-   "tags": [
-    "card:vx"
-   ]
-  },
-  {
-   "b": "The US resident annual pass is $80; the senior annual pass is $20. Nonresidents pay $250 for the annual pass or $100 extra at 11 big parks, and fee-free days are now for US residents only.",
-   "d": "2026-01-01",
-   "do": "Nothing to do",
-   "k": "free",
-   "t": "National parks: Senior lifetime pass still $80 (62+)",
-   "tags": [
-    "trait:senior"
-   ],
-   "url": "https://www.nps.gov/planyourvisit/passes.htm"
-  },
-  {
-   "d": "2026-01-01",
-   "k": "free",
-   "t": "Bank of America cardholders: free museums the 1st full weekend each month",
-   "b": "Museums on Us \u2014 one free general admission per cardholder with photo ID.",
-   "tags": [
-    "card:boa"
-   ]
+   "url": "https://www.nerdwallet.com/travel/news/chase-sapphire-preferred-hyatt-transfer-changes"
   }
  ],
- "vals": {
-  "UR": 2.05,
-  "MR": 2,
-  "C1": 1.85,
-  "TY": 1.9,
-  "WF": 1.75,
-  "BILT": 2.2,
-  "CASH": 1,
-  "UA": 1.2,
-  "AA": 1.45,
-  "DL": 1.2,
-  "WN": 1.25,
-  "B6": 1.35,
-  "AS": 1.6,
-  "AC": 1.4,
-  "AVIOS": 1.35,
-  "FB": 1.45,
-  "VS": 1.5,
-  "AMTK": 2.5,
-  "HH": 0.4,
-  "MAR": 0.7,
-  "HY": 1.65,
-  "IHG": 0.55,
-  "WYN": 0.55,
-  "CH": 0.8,
-  "ACC": 2.2
- },
- "fees": {
-  "csp": 95,
-  "csr": 795,
-  "cfu": 0,
-  "cff": 0,
-  "amxg": 325,
-  "amxp": 895,
-  "bcp": 95,
-  "bce": 0,
-  "hh": 0,
-  "hsur": 150,
-  "hasp": 550,
-  "dlg": 150,
-  "dlp": 350,
-  "vx": 395,
-  "v": 95,
-  "savor": 0,
-  "csprem": 95,
-  "cdc": 0,
-  "ccc": 0,
-  "aa": 150,
-  "costco": 0,
-  "wfa": 0,
-  "ua": 150,
-  "wn": 99,
-  "mb": 95,
-  "hy": 95,
-  "ihg": 99,
-  "asc": 95,
-  "asum": 395,
-  "boa": 0,
-  "b6": 99,
-  "amtk": 99,
-  "biltb": 0,
-  "bilto": 95,
-  "biltp": 495,
-  "bilt": 0
- },
  "partners": {
   "UR": [
    "UA",
@@ -309,38 +694,13 @@
    "FB",
    "AVIOS",
    "VS",
+   "SQ",
+   "CX",
+   "QF",
    "HY",
    "IHG",
-   "MAR"
-  ],
-  "MR": [
-   "DL",
-   "B6",
-   "AC",
-   "FB",
-   "AVIOS",
-   "VS",
-   "HH",
    "MAR",
-   "CH"
-  ],
-  "C1": [
-   "AC",
-   "FB",
-   "AVIOS",
-   "VS",
-   "WYN",
-   "CH",
-   "ACC"
-  ],
-  "TY": [
-   "AA",
-   "B6",
-   "FB",
-   "VS",
-   "WYN",
-   "CH",
-   "ACC"
+   "WYN"
   ],
   "BILT": [
    "UA",
@@ -349,47 +709,131 @@
    "FB",
    "AVIOS",
    "VS",
+   "CX",
+   "EK",
+   "EY",
+   "AV",
+   "TK",
    "HY",
    "IHG",
    "MAR",
-   "HH"
+   "HH",
+   "WN",
+   "B6",
+   "AMTK",
+   "WYN",
+   "ACC"
   ],
   "WF": [
    "AVIOS",
    "FB",
+   "AV",
+   "CX",
+   "B6",
+   "VS",
    "CH"
   ]
  },
- "cards": [
-  {
-   "id": "pvisa",
-   "n": "Amazon Prime Visa (Chase)",
-   "bank": "Chase",
-   "cur": "CASH",
-   "fee": 0,
-   "r": {
-    "dining": 2,
-    "gas": 2,
-    "other": 1
-   },
-   "perks": [],
-   "note": "5% back at Amazon, Amazon Fresh, Whole Foods and Chase Travel with Prime; 2% restaurants, gas and commuting."
-  }
- ],
+ "pushEndpoint": "https://orange-tree-6d64.mischabaeza.workers.dev",
+ "pushPublicKey": "BKx028Tcy9i1_U2uCMskc27f9YXp1VFfQ8FsJ6jQdhRs2QwNu3l8Fza_laCt9ErIubIBnQ2YuibDFMYMoxugYZE",
+ "refs": {},
  "tips": [
   {
-   "t": "Southwest starts a Saturday nonstop from Austin to San Jos\u00e9, Costa Rica on March 13, 2027 (summer adds Liberia/Guanacaste). Rapid Rewards points or Chase points (1:1) can cover it.",
-   "home": "AUS"
+   "card": "pvisa",
+   "t": "Amazon Prime Visa: use it for Amazon and Whole Foods (5% with Prime), but not for dining or travel where your Sapphire earns more."
   },
   {
-   "t": "American's Austin\u2013Aspen nonstop is seasonal; past summer seasons ended around Labor Day. For a September Aspen trip, check the schedule early or plan a connection or Eagle/Vail.",
-   "home": "AUS"
+   "home": "AUS",
+   "t": "Delta starts daily Austin to Paris flights March 27, 2027 (seasonal, winding down in autumn). Book with SkyMiles, or check whether your bank points reach Delta, and compare cash prices first.",
+   "until": "2027-03-27"
   },
   {
-   "t": "Amazon Prime Visa: use it for Amazon and Whole Foods (5% with Prime), but not for dining or travel where your Sapphire earns more.",
-   "card": "pvisa"
+   "home": "AUS",
+   "t": "Southwest adds Saturday and Sunday flights from Austin to Nassau, Punta Cana and Liberia, Costa Rica for June and July 2027. Seats on sale now; watch Rapid Rewards point prices.",
+   "until": "2027-07-31"
+  },
+  {
+   "card": "amxp",
+   "t": "Platinum: by Dec 31 use the half-year hotel credit, this quarter's Resy and lululemon, and the yearly airline fee, CLEAR+ and Oura credits. December Uber Cash is $35.",
+   "until": "2026-12-31"
+  },
+  {
+   "card": "csr",
+   "t": "Sapphire Reserve: the half-year dining and StubHub credits and the yearly Edit hotel credit reset after Dec 31. Unused amounts are lost.",
+   "until": "2026-12-31"
+  },
+  {
+   "card": "hasp",
+   "t": "Hilton Aspire: the half-year resort credit, this quarter's flight credit and the yearly CLEAR+ credit all end Dec 31.",
+   "until": "2026-12-31"
+  },
+  {
+   "card": "amxg",
+   "t": "Amex Gold: the $50 half-year Resy credit ends Dec 31, and December's Uber and dining credits don't carry over.",
+   "until": "2026-12-31"
+  },
+  {
+   "t": "Moving Bilt points to Hyatt? The 1:1 rate ends Dec 31; from Jan 1 it's 4:3 (1,000 becomes 750). Only transfer if you've already priced a stay.",
+   "cur": "BILT",
+   "until": "2026-12-31"
+  },
+  {
+   "t": "Amex's 30% Hilton bonus ends Dec 31, but Hilton points are worth about 0.4 cents. Use it only to top up a stay you've priced, not to stock up.",
+   "cur": "MR",
+   "until": "2026-12-31"
+  },
+  {
+   "t": "From Jan 7, Chase pays no Sapphire referral bonus for someone who already holds a Sapphire. Finish any such referral before then.",
+   "card": "csp",
+   "until": "2027-01-07"
+  },
+  {
+   "t": "Chase Sapphire Preferred includes Apple TV and DashPass, but both need a one-time activation in the Chase app's benefits tab. Unactivated perks pay you nothing.",
+   "card": "csp"
+  },
+  {
+   "t": "Use December statement credits by about Dec 29, not Dec 31. Credits track the date a charge posts to your account, which often lags the purchase by a day or two.",
+   "until": "2026-12-31"
+  },
+  {
+   "t": "The no-fee Citi Strata Card moves points to airlines at only 1,000 to 700. Save those points until someone in the family holds a Strata Premier or Elite, which makes it 1,000 to 1,000.",
+   "cur": "TY"
+  },
+  {
+   "t": "Booking American flights from Dallas or Miami to New York with Alaska Atmos points? JFK and LaGuardia are blocked right now, so search Newark instead.",
+   "cur": "AS"
+  },
+  {
+   "t": "Southwest's new Austin flights to Nassau, Punta Cana and Liberia start in early June 2027 and run weekends through early August. Check Southwest.com for the exact days before planning.",
+   "home": "AUS"
   }
  ],
- "pushPublicKey": "BKx028Tcy9i1_U2uCMskc27f9YXp1VFfQ8FsJ6jQdhRs2QwNu3l8Fza_laCt9ErIubIBnQ2YuibDFMYMoxugYZE",
- "pushEndpoint": "https://orange-tree-6d64.mischabaeza.workers.dev"
+ "updated": "2026-12-21",
+ "vals": {
+  "AA": 1.45,
+  "AC": 1.4,
+  "ACC": 2.2,
+  "AMTK": 2.5,
+  "AS": 1.6,
+  "AVIOS": 1.35,
+  "B6": 1.35,
+  "BILT": 2.2,
+  "C1": 1.85,
+  "CASH": 1,
+  "CH": 0.8,
+  "DL": 1.2,
+  "FB": 1.45,
+  "HH": 0.4,
+  "HY": 1.65,
+  "IHG": 0.55,
+  "MAR": 0.7,
+  "MR": 2,
+  "TY": 1.95,
+  "UA": 1.2,
+  "UR": 2.1,
+  "VS": 1.5,
+  "WF": 1.8,
+  "WN": 1.25,
+  "WYN": 0.55
+ }
 }

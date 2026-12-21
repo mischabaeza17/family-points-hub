@@ -3,7 +3,7 @@ Usage: python3 tools/check_feed.py feed.json"""
 import json, re, sys
 
 FROM = {"UR", "MR", "C1", "TY", "BILT", "WF"}
-PROGRAMS = FROM | {"CASH", "UA", "AA", "DL", "WN", "B6", "AS", "AC", "AVIOS", "FB", "VS", "AMTK", "HH", "MAR", "HY", "IHG", "WYN", "CH", "ACC"}
+PROGRAMS = FROM | {"CASH", "UA", "AA", "DL", "WN", "B6", "AS", "AC", "AVIOS", "FB", "VS", "AMTK", "HH", "MAR", "HY", "IHG", "WYN", "CH", "ACC", "SQ", "CX", "QF", "EK", "EY", "AV", "TK", "NH"}
 CATS = {"dining", "grocery", "gas", "travel", "bills", "other"}
 TRAITS = {"kids", "toddlers", "pet", "senior"}
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
