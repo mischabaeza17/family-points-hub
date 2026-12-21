@@ -788,8 +788,9 @@
    "until": "2027-01-07"
   },
   {
-   "t": "Chase Sapphire Preferred includes Apple TV and DashPass, but both need a one-time activation in the Chase app's benefits tab. Unactivated perks pay you nothing.",
-   "card": "csp"
+   "t": "Chase Sapphire Preferred's free year of Apple TV (worth about $156) has to be switched on in the Chase app by Dec 31. DashPass needs switching on too. Unactivated perks pay you nothing.",
+   "card": "csp",
+   "until": "2026-12-31"
   },
   {
    "t": "Use December statement credits by about Dec 29, not Dec 31. Credits track the date a charge posts to your account, which often lags the purchase by a day or two.",
