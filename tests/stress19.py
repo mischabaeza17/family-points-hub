@@ -47,7 +47,7 @@ async def main():
         await pg.click('[data-t=learn]'); t=await pg.inner_text('#view')
         check('news hides programs he does not use', 'Other news' in t and 'British Airways Household' not in t.split('Other news')[0])
         check('news keeps Southwest (he flies it)', 'Southwest Companion Pass' in t.split('Other news')[0])
-        check('home-airport tip in expert tips', await E(pg,"tipsFor(norm(S.people.own1)).some(x=>/San José/.test(x))"))
+        check('home-airport tip in expert tips', await E(pg,"tipsFor(norm(S.people.own1)).some(x=>/Austin/.test(x))"))
         check('Prime Visa card from feed', await E(pg,"!!card('pvisa')"))
         # install help (no beforeinstallprompt in test)
         await E(pg,"(S.tab='today',render())")
