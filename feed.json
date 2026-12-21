@@ -76,6 +76,43 @@
    },
    "perks": [],
    "note": "No annual fee. 5x on hotels, rental cars and attractions booked at cititravel.com, 3x supermarkets and gas, 3x one self-pick category each quarter, 2x restaurants. Points transfer to airlines at a reduced rate (about 1,000 points to 700 miles) unless you also hold a Strata Premier or Elite."
+  },
+  {
+   "id": "csp",
+   "n": "Chase Sapphire Preferred",
+   "bank": "Chase",
+   "cur": "UR",
+   "fee": 95,
+   "r": {
+    "bills": 3,
+    "dining": 3,
+    "gas": 3,
+    "travel": 2,
+    "other": 1
+   },
+   "perks": [
+    [
+     "Apple TV free for a year (switch on by Dec 31, 2026)",
+     156
+    ],
+    [
+     "DashPass delivery membership (needs switching on)",
+     0
+    ],
+    [
+     "$100/yr hotel credit (Chase Travel)",
+     100
+    ],
+    [
+     "Primary rental car coverage",
+     40
+    ],
+    [
+     "Trip delay & cancellation insurance",
+     50
+    ]
+   ],
+   "note": "Since June 15, 2026: 3x gas; Hyatt transfers 4:3; no 10% anniversary bonus."
   }
  ],
  "credits": {
