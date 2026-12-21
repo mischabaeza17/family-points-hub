@@ -1,0 +1,44 @@
+name: Is the weekly feed still fresh?
+# The weekly refresh failed quietly for 17 days in December 2026: the app kept
+# serving an old feed and nobody noticed. This runs on GitHub, not on anyone's
+# computer, and opens an issue if feed.json stops being refreshed.
+# Caveat: GitHub switches scheduled workflows off on a public repository after
+# 60 days with no commits, so this guards a late refresh, not an abandoned repo.
+on:
+  schedule:
+    - cron: '17 15 * * 1,4'   # Monday and Thursday, 15:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Feed must be valid and less than 9 days old
+        id: check
+        run: |
+          python3 tools/check_feed.py feed.json
+          python3 - <<'PY'
+          import json,datetime,os,sys
+          f=json.load(open('feed.json'))
+          d=datetime.date.fromisoformat(f['updated'])
+          age=(datetime.date.today()-d).days
+          print(f"feed.json says {d}, which is {age} days old")
+          with open(os.environ['GITHUB_OUTPUT'],'a') as o:
+              o.write(f"age={age}\nupdated={d}\n")
+          if age>9:
+              print('::error::The weekly refresh has not run; the family is reading stale deals and deadlines.')
+              sys.exit(1)
+          PY
+      - name: Open an issue when it has gone stale
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title='Weekly feed is stale';
+            const {data:open}=await github.rest.issues.listForRepo({owner:context.repo.owner,repo:context.repo.repo,state:'open',labels:[]});
+            if(open.some(i=>i.title===title)){core.info('Issue already open.');return}
+            await github.rest.issues.create({owner:context.repo.owner,repo:context.repo.repo,title,
+              body:'`feed.json` has not been refreshed in more than 9 days, or it no longer passes `tools/check_feed.py`.\n\nThe family is seeing old transfer bonuses and expiry dates. Ask Claude to run the weekly refresh, and check that the scheduled task can still reach this repository.\n\nThis issue was opened by `.github/workflows/feed-watchdog.yml`.'});
