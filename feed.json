@@ -113,6 +113,19 @@
     ]
    ],
    "note": "Since June 15, 2026: 3x gas; Hyatt transfers 4:3; no 10% anniversary bonus."
+  },
+  {
+   "id": "boapp",
+   "n": "BoA Platinum Plus (legacy)",
+   "bank": "Bank of America",
+   "cur": "CASH",
+   "fee": 0,
+   "r": {
+    "other": 0
+   },
+   "perks": [],
+   "legacy": true,
+   "note": "Legacy no-fee Visa, closed to new applicants. Earns no rewards, so keep it only for the credit line and account age, or ask Bank of America to convert it."
   }
  ],
  "credits": {
@@ -436,6 +449,28 @@
  },
  "news": [
   {
+   "d": "2026-12-26",
+   "k": "Hotels",
+   "t": "Hilton: register for 1,000 bonus points per stay from Jan 15",
+   "b": "Hilton's new promotion runs January 15 to April 15, 2027: 1,000 bonus points on every completed stay, plus 5,000 more after every 5 stays. Registration is required before your first stay.",
+   "do": "Register in the Hilton Honors app or site before Jan 15, then book normally.",
+   "tags": [
+    "hilton",
+    "promo"
+   ]
+  },
+  {
+   "d": "2026-12-24",
+   "k": "Transfers",
+   "t": "U.S. Bank adds JetBlue as a transfer partner at 1,000 to 833",
+   "b": "JetBlue TrueBlue becomes U.S. Bank's sixth transfer partner. The ratio is poor: 1,000 U.S. Bank points convert to 833 TrueBlue points, so it is worth checking cash prices first.",
+   "do": "Only useful if you already hold U.S. Bank points and need a small TrueBlue top-up.",
+   "tags": [
+    "usbank",
+    "jetblue"
+   ]
+  },
+  {
    "d": "2026-12-20",
    "k": "rule",
    "t": "Delta Medallions lose lounge access on Schengen-only Air France/KLM trips",
@@ -696,30 +731,6 @@
     "cur:BILT",
     "hot:HY"
    ]
-  },
-  {
-   "b": "New credits (dining and a $100 airline credit) come with it, but Platinum now needs $15,000 spend, and the no-fee card's free fourth night needs $5,000 spend. The Business card goes to $200.",
-   "d": "2026-10-01",
-   "do": "Check your renewal date and whether you'll use the new credits.",
-   "k": "fee",
-   "t": "IHG Premier card fee rises $99 to $150 in 2027; Platinum no longer automatic",
-   "tags": [
-    "hot:IHG",
-    "card:ihg"
-   ],
-   "url": "https://onemileatatime.com/news/ihg-chase-credit-card-changes/"
-  },
-  {
-   "b": "Since Oct 1, 2026 every Sapphire Preferred and Ink Business Preferred cardholder transfers Chase points to Hyatt at 4:3 (1,000 → 750). Sapphire Reserve keeps 1:1. The card also earns 3x at gas stations now.",
-   "d": "2026-10-01",
-   "do": "If someone in your household has Sapphire Reserve, combine Chase points to them before a Hyatt transfer. Otherwise compare Hyatt with other partners first.",
-   "k": "rule",
-   "t": "Sapphire Preferred: Hyatt transfers now 4:3, anniversary bonus gone",
-   "tags": [
-    "card:csp",
-    "hot:HY"
-   ],
-   "url": "https://www.nerdwallet.com/travel/news/chase-sapphire-preferred-hyatt-transfer-changes"
   }
  ],
  "partners": {
@@ -849,7 +860,7 @@
    "t": "A dozen airline and hotel dining programs share one card-linking system, including Bilt and Rakuten. Registering a card with a new one quietly drops it from the old one, so set each card's dining program in Wallet and leave it alone."
   }
  ],
- "updated": "2026-12-21",
+ "updated": "2026-12-27",
  "vals": {
   "AA": 1.45,
   "AC": 1.4,
